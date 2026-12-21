@@ -5,6 +5,7 @@
 <style>body{margin:20px auto;padding:0 16px;max-width:540px;background:#171c19;color:white;font:17px system-ui}button{padding:10px;margin:4px}video{width:100%;max-height:54vh}</style>
 </head><body><h1>Где Си-Джей?</h1><h2 id="count"></h2><p id="goal"></p>
 <button id="start" disabled>Включить камеру</button><button id="stop" disabled>Выключить камеру</button><button id="voice">Проверить голос</button>
+ <button id="reset" type="button">Сбросить прогресс</button>
 <video id="video" autoplay muted playsinline></video><p id="msg">Загружается распознавание…</p><h2 id="last" role="status"></h2>
 <script>
 const names=`Сонный СиДжей за лекцией
@@ -91,7 +92,25 @@ function scan(){
 }
 $('start').onclick=async()=>{busy=true;buttons();try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});v.srcObject=stream;await v.play();msg.textContent='Наведи камеру на всю картинку.';timer=setInterval(scan,650)}catch(e){stop();msg.textContent='Не удалось включить камеру: '+e.message}finally{busy=false;buttons()}};
 $('stop').onclick=()=>{stop();msg.textContent='Камера выключена.'};addEventListener('pagehide',stop);
-let poll,timeout;
+$('reset').onclick = () => {
+  if (!found.size) return;
+  if (!confirm('Сбросить все находки на этом устройстве?')) return;
+
+  try {
+    localStorage.removeItem(key);
+  } catch {
+    alert('Не удалось удалить сохранённый прогресс.');
+    return;
+  }
+
+  found.clear();
+  stop();
+  render();
+  $('last').textContent = '';
+  if (refs.length === names.length) {
+    msg.textContent = 'Прогресс сброшен. Включай камеру!';
+  }
+};let poll,timeout;
 function finish(error){if(done)return;done=true;clearInterval(poll);clearTimeout(timeout);if(error)msg.textContent=error;else load()}
 function init(lib){if(done||typeof lib?.Mat!=='function')return;try{orb=lib.ORB.create?lib.ORB.create(1200):new lib.ORB(1200);bf=lib.BFMatcher.create?lib.BFMatcher.create(lib.NORM_HAMMING,false):new lib.BFMatcher(lib.NORM_HAMMING,false);C=lib;finish()}catch(e){finish('Ошибка OpenCV: '+e.message)}}
 function check(){const c=window.cv;if(typeof c?.Mat==='function')init(c);else if(typeof c?.then==='function')c.then(init,e=>finish('Ошибка OpenCV: '+e))}
