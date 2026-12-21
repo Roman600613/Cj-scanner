@@ -1,6 +1,6 @@
 {
-  "name": "Где Си-Джей?",
-  "short_name": "Си-Джей",
+  "name": "Где СиДжей?",
+  "short_name": "СиДжей",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
