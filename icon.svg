@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#171c19"/>
+  <path d="M112 192v-80h80m128 0h80v80m0 128v80h-80m-128 0h-80v-80" fill="none" stroke="#b6ef88" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="256" y="281" text-anchor="middle" font-family="sans-serif" font-size="88" font-weight="bold" fill="#fff">CJ</text>
+</svg>
