@@ -5,7 +5,7 @@ body{margin:24px auto;padding:0 16px;max-width:540px;background:#171c19;color:#f
 </style></head><body>
 <h1>Где Си-Джей?</h1><h2 id="count">Найдено: 0 из 3</h2>
 <input id="files" type="file" accept="image/*" multiple hidden>
-<button id="pick" disabled>Выбрать 3 оригинала</button><button id="start" disabled>Включить камеру</button><button id="stop" disabled>Выключить камеру</button>
+<button id="pick" disabled hidden>Выбрать 3 оригинала</button><button id="start" disabled>Включить камеру</button><button id="stop" disabled>Выключить камеру</button>
 <video id="video" autoplay muted playsinline></video><p id="message" role="status">Загружается распознавание…</p>
 <script>
 const $=id=>document.getElementById(id),video=$('video'),files=$('files'),message=$('message'),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true}),found=new Set();
