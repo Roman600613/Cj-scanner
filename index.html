@@ -122,7 +122,7 @@ async function load() {
       percent.textContent = Math.floor(100 * refs.length / names.length) + '%';
       await new Promise(resolve => setTimeout(resolve, 0));
     }
-    msg.textContent = 'Картинки готовы. Включай камеру!';
+    msg.textContent = 'Квест готов. Включай камеру!';
   } catch (e) {
     refs.forEach(r => r.d.delete());
     refs = [];
