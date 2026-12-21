@@ -18,7 +18,61 @@ function stopCamera(){clearInterval(timer);stream?.getTracks().forEach(t=>t.stop
 function scan(){if(video.readyState<2||!video.videoWidth)return;let frame;try{frame=features(video,video.videoWidth,video.videoHeight);let [best,second]=refs.map((r,id)=>({id,n:score(r,frame)})).sort((a,b)=>b.n-a.n);if(!best.n||best.n<1.25*second.n){previous=-1;streak=0;return}streak=best.id===previous?streak+1:1;previous=best.id;if(streak!==2)return;if(found.has(best.id)){message.textContent='Эта картинка уже засчитана.';return}found.add(best.id);$('count').textContent=`Найдено: ${found.size} из 3`;if(found.size===3){stopCamera();message.textContent='Миссия выполнена!'}else message.textContent='Новая находка!'}catch(e){console.error(e);stopCamera();message.textContent='Сканер остановился. Попробуй обновить страницу.'}finally{frame?.desc.delete()}}
 $('start').onclick=async()=>{busy=true;controls();try{if(!navigator.mediaDevices?.getUserMedia)throw Error('Открой HTTPS-адрес в Safari или Chrome.');stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});video.srcObject=stream;await video.play();message.textContent='Наведи камеру на всю картинку и задержись на секунду.';timer=setInterval(scan,450)}catch(e){stopCamera();message.textContent='Камера не запустилась. '+e.message}finally{busy=false;controls()}};
 $('stop').onclick=()=>{stopCamera();message.textContent='Камера выключена. Находки не сброшены.'};window.addEventListener('pagehide',stopCamera);
-let initializing=false;async function ready(){if(C||initializing)return;initializing=true;try{let lib=await window.cv;if(!lib?.Mat)return;if(!lib.ORB||!lib.BFMatcher||!lib.findHomography)throw Error('В этой сборке нет нужных функций.');orb=new lib.ORB(1200);matcher=new lib.BFMatcher(lib.NORM_HAMMING,false);C=lib;message.textContent='Выбери три оригинала.';controls()}catch(e){message.textContent='Распознавание не запустилось. '+e.message}finally{initializing=false}}
+let finished = false;
+let poll, timeout;
+
+function finishLoading(error) {
+  if (finished) return;
+  finished = true;
+  clearInterval(poll);
+  clearTimeout(timeout);
+  message.textContent = error || 'Выбери три оригинала.';
+  controls();
+}
+
+function tryStart(lib) {
+  if (finished || typeof lib?.Mat !== 'function') return;
+  try {
+    if (!lib.ORB || !lib.BFMatcher || !lib.findHomography) {
+      throw new Error('В этой версии OpenCV нет нужных функций.');
+    }
+    orb = typeof lib.ORB.create === 'function'
+      ? lib.ORB.create(1200)
+      : new lib.ORB(1200);
+    matcher = typeof lib.BFMatcher.create === 'function'
+      ? lib.BFMatcher.create(lib.NORM_HAMMING, false)
+      : new lib.BFMatcher(lib.NORM_HAMMING, false);
+    C = lib;
+    finishLoading();
+  } catch (e) {
+    finishLoading('Распознавание не запустилось: ' + (e?.message || String(e)));
+  }
+}
+
+function checkOpenCV() {
+  const lib = window.cv;
+  if (typeof lib?.Mat === 'function') {
+    tryStart(lib);
+  } else if (typeof lib?.then === 'function') {
+    lib.then(
+      loaded => { tryStart(loaded); },
+      error => { finishLoading('Ошибка OpenCV: ' + (error?.message || String(error))); }
+    );
+  }
+}
+
+window.Module = {
+  onRuntimeInitialized() { setTimeout(checkOpenCV, 0); },
+  onAbort(reason) { finishLoading('OpenCV остановился: ' + String(reason)); }
+};
+poll = setInterval(() => tryStart(window.cv), 250);
+timeout = setTimeout(() => {
+  finishLoading('OpenCV не запустился за 30 секунд. Попробуй открыть страницу в Chrome.');
+}, 30000);
 </script>
-<script async src="https://docs.opencv.org/4.10.0/opencv.js" onload="ready()" onerror="document.getElementById('message').textContent='Не удалось загрузить библиотеку. Проверь интернет и обнови страницу.'"></script>
-</body></html>
+<script async src="https://docs.opencv.org/4.10.0/opencv.js"
+        onload="checkOpenCV()"
+        onerror="finishLoading('Не удалось скачать OpenCV. Проверь интернет и обнови страницу.')">
+</script>
+</body>
+</html>
