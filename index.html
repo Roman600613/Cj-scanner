@@ -113,7 +113,7 @@ async function image(name) {
 }
 
 async function load() {
-  msg.innerHTML = '<span class="quest-loading">Готовим квест<span aria-hidden="true">.<span class="quest-dot-2">.</span><span class="quest-dot-3">.</span></span> <span id="load-percent">0%</span></span>';
+  msg.innerHTML = 'Готовим квест<span class="dot-slot" aria-hidden="true"><span class="loading-dots"><span>.</span><span>.</span><span>.</span></span></span> <span id="load-percent">0%</span>';
   const percent = $('load-percent');
   try {
     for (const name of names) {
