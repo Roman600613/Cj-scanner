@@ -10,12 +10,19 @@
 body { margin: 20px auto; padding: 0 16px; max-width: 540px; background: #171c19; color: white; font: 17px system-ui; }
 button { padding: 10px; margin: 4px; }
 video { width: 100%; max-height: 54vh; }
-.dot-slot { display: inline-block; width: 3ch; font-family: monospace; }
-.loading-dots { display: block; overflow: hidden; white-space: nowrap; width: 3ch; animation: quest-dots 1.2s step-end infinite; }
+.dot-slot {
+  display: inline-block;
+  width: 3ch;
+  font-family: monospace;
+}
+.loading-dots {
+  display: inline;
+  animation: quest-dots 1.2s step-end infinite;
+}
 @keyframes quest-dots {
-  0% { width: 1ch; }
-  33.33% { width: 2ch; }
-  66.66% { width: 3ch; }
+  0%   { clip-path: inset(0 2ch 0 0); }
+  33%  { clip-path: inset(0 1ch 0 0); }
+  66%  { clip-path: inset(0); }
 }
 @media (prefers-reduced-motion: reduce) {
   .loading-dots { animation: none; }
