@@ -10,35 +10,33 @@
 body { margin: 20px auto; padding: 0 16px; max-width: 540px; background: #171c19; color: white; font: 17px system-ui; }
 button { padding: 10px; margin: 4px; }
 video { width: 100%; max-height: 54vh; }
-.dot-slot {
-  display: inline-block;
-  width: 3ch;
-  font-family: monospace;
+.quest-loading { white-space: nowrap; }
+.quest-dot-2 { animation: quest-dot-two 1.2s step-end infinite; }
+.quest-dot-3 { animation: quest-dot-three 1.2s step-end infinite; }
+@keyframes quest-dot-two {
+  0% { opacity: 0; }
+  33.33%, 100% { opacity: 1; }
 }
-.loading-dots {
-  display: inline;
-  animation: quest-dots 1.2s step-end infinite;
-}
-@keyframes quest-dots {
-  0%   { clip-path: inset(0 2ch 0 0); }
-  33%  { clip-path: inset(0 1ch 0 0); }
-  66%  { clip-path: inset(0); }
+@keyframes quest-dot-three {
+  0% { opacity: 0; }
+  66.67%, 100% { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .loading-dots { animation: none; }
+  .quest-dot-2, .quest-dot-3 { animation: none; }
 }
 </style>
 </head>
 <body>
-  
-<title>Где Си-Джей?</title>
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg">
-<style>body{margin:20px auto;padding:0 16px;max-width:540px;background:#171c19;color:white;font:17px system-ui}button{padding:10px;margin:4px}video{width:100%;max-height:54vh}</style>
- 
-</head><body><h1>Где Си-Джей?</h1><h2 id="count"></h2><p id="goal"></p>
-<button id="start" disabled>Включить камеру</button><button id="stop" disabled>Выключить камеру</button><button id="voice">Проверить голос</button>
- <button id="reset" type="button">Сбросить прогресс</button>
-<video id="video" autoplay muted playsinline></video><p id="msg">Загружается распознавание…</p><h2 id="last" role="status"></h2>
+<h1>Где Си-Джей?</h1>
+<h2 id="count"></h2>
+<p id="goal"></p>
+<button id="start" disabled>Включить камеру</button>
+<button id="stop" disabled>Выключить камеру</button>
+<button id="voice">Проверить голос</button>
+<button id="reset" type="button">Сбросить прогресс</button>
+<video id="video" autoplay muted playsinline></video>
+<p id="msg">Загружается распознавание…</p>
+<h2 id="last" role="status"></h2>
 <script>
 const names=`Сонный СиДжей за лекцией
 СиДжей за компьютером
@@ -107,7 +105,7 @@ async function image(name){
  throw Error('Не удалось открыть: '+name);
 }
 async function load() {
-  msg.innerHTML = 'Готовим квест<span class="dot-slot" aria-hidden="true"><span class="loading-dots">...</span></span> <span id="load-percent">0%</span>';
+  msg.innerHTML = '<span class="quest-loading">Готовим квест<span aria-hidden="true">.<span class="quest-dot-2">.</span><span class="quest-dot-3">.</span></span> <span id="load-percent">0%</span></span>';<span class="dot-slot" aria-hidden="true"><span class="loading-dots">...</span></span> <span id="load-percent">0%</span>';
   const percent = $('load-percent');
   try {
     for (const name of names) {
