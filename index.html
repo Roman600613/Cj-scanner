@@ -1,22 +1,29 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-.loading-dots {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: bottom;
-  font-family: monospace;
-  white-space: nowrap;
-  width: 3ch;
-  animation: quest-dots 1.2s step-end infinite;
-}
+<title>Где Си-Джей?</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg">
+<style>
+body { margin: 20px auto; padding: 0 16px; max-width: 540px; background: #171c19; color: white; font: 17px system-ui; }
+button { padding: 10px; margin: 4px; }
+video { width: 100%; max-height: 54vh; }
+.dot-slot { display: inline-block; width: 3ch; font-family: monospace; }
+.loading-dots { display: block; overflow: hidden; white-space: nowrap; width: 3ch; animation: quest-dots 1.2s step-end infinite; }
 @keyframes quest-dots {
-  0%   { width: 1ch; }
-  33%  { width: 2ch; }
-  66%  { width: 3ch; }
+  0% { width: 1ch; }
+  33.33% { width: 2ch; }
+  66.66% { width: 3ch; }
 }
 @media (prefers-reduced-motion: reduce) {
   .loading-dots { animation: none; }
 }
+</style>
+</head>
+<body>
+  
 <title>Где Си-Джей?</title>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg">
 <style>body{margin:20px auto;padding:0 16px;max-width:540px;background:#171c19;color:white;font:17px system-ui}button{padding:10px;margin:4px}video{width:100%;max-height:54vh}</style>
@@ -93,11 +100,14 @@ async function image(name){
  throw Error('Не удалось открыть: '+name);
 }
 async function load() {
-  msg.innerHTML = 'Готовим квест<span class="loading-dots" aria-hidden="true">...</span>';
+  msg.innerHTML = 'Готовим квест<span class="dot-slot" aria-hidden="true"><span class="loading-dots">...</span></span> <span id="load-percent">0%</span>';
+  const percent = $('load-percent');
   try {
     for (const name of names) {
       const i = await image(name);
       refs.push(features(i, i.naturalWidth, i.naturalHeight));
+      percent.textContent = Math.floor(100 * refs.length / names.length) + '%';
+      await new Promise(resolve => setTimeout(resolve, 0));
     }
     msg.textContent = 'Картинки готовы. Включай камеру!';
   } catch (e) {
