@@ -3,6 +3,23 @@
 <title>Где Си-Джей?</title>
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg">
 <style>body{margin:20px auto;padding:0 16px;max-width:540px;background:#171c19;color:white;font:17px system-ui}button{padding:10px;margin:4px}video{width:100%;max-height:54vh}</style>
+ .loading-dots {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  font-family: monospace;
+  white-space: nowrap;
+  width: 3ch;
+  animation: quest-dots 1.2s step-end infinite;
+}
+@keyframes quest-dots {
+  0%   { width: 1ch; }
+  33%  { width: 2ch; }
+  66%  { width: 3ch; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loading-dots { animation: none; }
+}
 </head><body><h1>Где Си-Джей?</h1><h2 id="count"></h2><p id="goal"></p>
 <button id="start" disabled>Включить камеру</button><button id="stop" disabled>Выключить камеру</button><button id="voice">Проверить голос</button>
  <button id="reset" type="button">Сбросить прогресс</button>
@@ -74,9 +91,22 @@ async function image(name){
  for(const ext of 'jpg png jpeg webp JPG PNG JPEG WEBP'.split(' ')){const i=new Image();i.src='./'+encodeURIComponent(name+'.'+ext);try{await i.decode();return i}catch{}}
  throw Error('Не удалось открыть: '+name);
 }
-async function load(){
- try{for(const name of names){msg.textContent=`Готовим картинки: ${refs.length} из ${names.length}`;const i=await image(name);refs.push(features(i,i.naturalWidth,i.naturalHeight))}msg.textContent='Картинки готовы. Включай камеру!'}
- catch(e){refs.forEach(r=>r.d.delete());refs=[];msg.textContent=e.message}finally{busy=false;buttons()}
+async function load() {
+  msg.innerHTML = 'Готовим квест<span class="loading-dots" aria-hidden="true">...</span>';
+  try {
+    for (const name of names) {
+      const i = await image(name);
+      refs.push(features(i, i.naturalWidth, i.naturalHeight));
+    }
+    msg.textContent = 'Картинки готовы. Включай камеру!';
+  } catch (e) {
+    refs.forEach(r => r.d.delete());
+    refs = [];
+    msg.textContent = e.message;
+  } finally {
+    busy = false;
+    buttons();
+  }
 }
 function stop(){clearInterval(timer);stream?.getTracks().forEach(t=>t.stop());stream=null;v.srcObject=null;prev=-1;streak=0;buttons()}
 function scan(){
