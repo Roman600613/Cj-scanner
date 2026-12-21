@@ -13,7 +13,31 @@ let C,orb,matcher,refs=[],stream,timer,busy=false,previous=-1,streak=0;
 function controls(){$('pick').disabled=!C||busy||!!stream;$('start').disabled=!C||busy||!!stream||refs.length!==3;$('stop').disabled=!stream||busy}
 function features(img,w,h){let s=Math.min(1,720/Math.max(w,h));canvas.width=Math.round(w*s);canvas.height=Math.round(h*s);ctx.drawImage(img,0,0,canvas.width,canvas.height);let input=C.imread(canvas),gray=new C.Mat(),mask=new C.Mat(),keys=new C.KeyPointVector(),desc=new C.Mat();try{C.cvtColor(input,gray,C.COLOR_RGBA2GRAY);orb.detectAndCompute(gray,mask,keys,desc);let points=[];for(let i=0;i<keys.size();i++){let p=keys.get(i).pt;points.push([p.x,p.y])}return{desc,points,w:canvas.width,h:canvas.height}}catch(e){desc.delete();throw e}finally{input.delete();gray.delete();mask.delete();keys.delete()}}
 function score(ref,frame){if(ref.desc.rows<2||frame.desc.rows<2)return 0;let matches=new C.DMatchVectorVector(),a=[],b=[],used=new Set();try{matcher.knnMatch(ref.desc,frame.desc,matches,2);for(let i=0;i<matches.size();i++){let p=matches.get(i);try{if(p.size()<2)continue;let m=p.get(0),n=p.get(1);if(m.distance>=.75*n.distance||used.has(m.trainIdx))continue;used.add(m.trainIdx);a.push(...ref.points[m.queryIdx]);b.push(...frame.points[m.trainIdx])}finally{p.delete()}}}finally{matches.delete()}let total=a.length/2;if(total<12)return 0;let src=C.matFromArray(total,1,C.CV_32FC2,a),dst=C.matFromArray(total,1,C.CV_32FC2,b),mask=new C.Mat(),H;try{H=C.findHomography(src,dst,C.RANSAC,4,mask);if(H.empty())return 0;let hits=0,x0=Infinity,y0=Infinity,x1=0,y1=0;for(let i=0;i<total;i++)if(mask.data[i]){hits++;x0=Math.min(x0,a[2*i]);x1=Math.max(x1,a[2*i]);y0=Math.min(y0,a[2*i+1]);y1=Math.max(y1,a[2*i+1])}return hits>=12&&hits/total>=.45&&x1-x0>=ref.w*.22&&y1-y0>=ref.h*.22?hits:0}finally{H?.delete();src.delete();dst.delete();mask.delete()}}
-$('pick').onclick=()=>files.click();files.onchange=async()=>{let chosen=[...files.files];files.value='';if(chosen.length!==3){message.textContent='Выбери ровно 3 разных оригинала одним заходом.';return}busy=true;controls();let next=[];try{for(let f of chosen){let url=URL.createObjectURL(f);try{let im=new Image();im.src=url;await im.decode();next.push(features(im,im.naturalWidth,im.naturalHeight))}finally{URL.revokeObjectURL(url)}}refs.forEach(r=>r.desc.delete());refs=next;found.clear();$('count').textContent='Найдено: 0 из 3';message.textContent='Три оригинала готовы. Включай камеру.'}catch(e){next.forEach(r=>r.desc.delete());console.error(e);message.textContent='Не удалось подготовить картинки. Попробуй JPG или PNG.'}finally{busy=false;controls()}};
+const originals = ['./pizza.jpg', './noodles.jpg', './cat.jpg'];
+
+async function loadOriginals() {
+  busy = true;
+  controls();
+  message.textContent = 'Готовим картинки квеста…';
+  const next = [];
+  try {
+    for (const path of originals) {
+      const image = new Image();
+      image.src = path;
+      try { await image.decode(); }
+      catch { throw new Error('Не удалось открыть ' + path); }
+      next.push(features(image, image.naturalWidth, image.naturalHeight));
+    }
+    refs = next;
+    message.textContent = 'Картинки готовы. Включай камеру!';
+  } catch (e) {
+    next.forEach(ref => ref.desc.delete());
+    message.textContent = e.message + ' Проверь имя файла в репозитории.';
+  } finally {
+    busy = false;
+    controls();
+  }
+}
 function stopCamera(){clearInterval(timer);stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;previous=-1;streak=0;controls()}
 function scan(){if(video.readyState<2||!video.videoWidth)return;let frame;try{frame=features(video,video.videoWidth,video.videoHeight);let [best,second]=refs.map((r,id)=>({id,n:score(r,frame)})).sort((a,b)=>b.n-a.n);if(!best.n||best.n<1.25*second.n){previous=-1;streak=0;return}streak=best.id===previous?streak+1:1;previous=best.id;if(streak!==2)return;if(found.has(best.id)){message.textContent='Эта картинка уже засчитана.';return}found.add(best.id);$('count').textContent=`Найдено: ${found.size} из 3`;if(found.size===3){stopCamera();message.textContent='Миссия выполнена!'}else message.textContent='Новая находка!'}catch(e){console.error(e);stopCamera();message.textContent='Сканер остановился. Попробуй обновить страницу.'}finally{frame?.desc.delete()}}
 $('start').onclick=async()=>{busy=true;controls();try{if(!navigator.mediaDevices?.getUserMedia)throw Error('Открой HTTPS-адрес в Safari или Chrome.');stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});video.srcObject=stream;await video.play();message.textContent='Наведи камеру на всю картинку и задержись на секунду.';timer=setInterval(scan,450)}catch(e){stopCamera();message.textContent='Камера не запустилась. '+e.message}finally{busy=false;controls()}};
@@ -26,8 +50,12 @@ function finishLoading(error) {
   finished = true;
   clearInterval(poll);
   clearTimeout(timeout);
-  message.textContent = error || 'Выбери три оригинала.';
+  if (error) {
+  message.textContent = error;
   controls();
+} else {
+  loadOriginals();
+  }
 }
 
 function tryStart(lib) {
