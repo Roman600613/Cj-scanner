@@ -100,12 +100,20 @@ function score(r,f){
  return k>=12&&k/n>=.45&&rr-l>=r.w*.22&&bb-t>=r.h*.22?k:0;
  }finally{H?.delete();x.delete();y.delete();mask.delete()}
 }
-async function image(name){
- for(const ext of 'jpg png jpeg webp JPG PNG JPEG WEBP'.split(' ')){const i=new Image();i.src='./'+encodeURIComponent(name+'.'+ext);try{await i.decode();return i}catch{}}
- throw Error('Не удалось открыть: '+name);
+async function image(name) {
+  for (const ext of 'jpg png jpeg webp JPG PNG JPEG WEBP'.split(' ')) {
+    const i = new Image();
+    i.src = './' + encodeURIComponent(name + '.' + ext);
+    try {
+      await i.decode();
+      return i;
+    } catch {}
+  }
+  throw new Error('Не удалось открыть: ' + name);
 }
+
 async function load() {
-  msg.innerHTML = '<span class="quest-loading">Готовим квест<span aria-hidden="true">.<span class="quest-dot-2">.</span><span class="quest-dot-3">.</span></span> <span id="load-percent">0%</span></span>';<span class="dot-slot" aria-hidden="true"><span class="loading-dots">...</span></span> <span id="load-percent">0%</span>';
+  msg.innerHTML = '<span class="quest-loading">Готовим квест<span aria-hidden="true">.<span class="quest-dot-2">.</span><span class="quest-dot-3">.</span></span> <span id="load-percent">0%</span></span>';
   const percent = $('load-percent');
   try {
     for (const name of names) {
@@ -124,6 +132,7 @@ async function load() {
     buttons();
   }
 }
+
 function stop(){clearInterval(timer);stream?.getTracks().forEach(t=>t.stop());stream=null;v.srcObject=null;prev=-1;streak=0;buttons()}
 function scan(){
  if(!stream||document.hidden||v.readyState<2||!v.videoWidth)return;
