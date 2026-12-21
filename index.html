@@ -1,109 +1,100 @@
-<!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Где Си-Джей?</title>
-<style>
-body{margin:24px auto;padding:0 16px;max-width:540px;background:#171c19;color:#fff;font:17px system-ui}button{margin:4px 0;padding:12px;border:0;border-radius:9px;background:#b6ef88;color:#162013;font:inherit}button:disabled{opacity:.45}video{display:block;width:100%;max-height:54vh;margin-top:12px;background:#292e2b;border-radius:9px}
-</style>
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icon.svg" type="image/svg+xml">
-</head><body>
-<h1>Где Си-Джей?</h1><h2 id="count">Найдено: 0 из 3</h2>
-<input id="files" type="file" accept="image/*" multiple hidden>
-<button id="pick" disabled hidden>Выбрать 3 оригинала</button><button id="start" disabled>Включить камеру</button><button id="stop" disabled>Выключить камеру</button>
-<video id="video" autoplay muted playsinline></video><p id="message" role="status">Загружается распознавание…</p>
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Где Си-Джей?</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg">
+<style>body{margin:20px auto;padding:0 16px;max-width:540px;background:#171c19;color:white;font:17px system-ui}button{padding:10px;margin:4px}video{width:100%;max-height:54vh}</style>
+</head><body><h1>Где Си-Джей?</h1><h2 id="count"></h2><p id="goal"></p>
+<button id="start" disabled>Включить камеру</button><button id="stop" disabled>Выключить камеру</button><button id="voice">Проверить голос</button>
+<video id="video" autoplay muted playsinline></video><p id="msg">Загружается распознавание…</p><h2 id="last" role="status"></h2>
 <script>
-const $=id=>document.getElementById(id),video=$('video'),files=$('files'),message=$('message'),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true}),found=new Set();
-let C,orb,matcher,refs=[],stream,timer,busy=false,previous=-1,streak=0;
-function controls(){$('pick').disabled=!C||busy||!!stream;$('start').disabled=!C||busy||!!stream||refs.length!==3;$('stop').disabled=!stream||busy}
-function features(img,w,h){let s=Math.min(1,720/Math.max(w,h));canvas.width=Math.round(w*s);canvas.height=Math.round(h*s);ctx.drawImage(img,0,0,canvas.width,canvas.height);let input=C.imread(canvas),gray=new C.Mat(),mask=new C.Mat(),keys=new C.KeyPointVector(),desc=new C.Mat();try{C.cvtColor(input,gray,C.COLOR_RGBA2GRAY);orb.detectAndCompute(gray,mask,keys,desc);let points=[];for(let i=0;i<keys.size();i++){let p=keys.get(i).pt;points.push([p.x,p.y])}return{desc,points,w:canvas.width,h:canvas.height}}catch(e){desc.delete();throw e}finally{input.delete();gray.delete();mask.delete();keys.delete()}}
-function score(ref,frame){if(ref.desc.rows<2||frame.desc.rows<2)return 0;let matches=new C.DMatchVectorVector(),a=[],b=[],used=new Set();try{matcher.knnMatch(ref.desc,frame.desc,matches,2);for(let i=0;i<matches.size();i++){let p=matches.get(i);try{if(p.size()<2)continue;let m=p.get(0),n=p.get(1);if(m.distance>=.75*n.distance||used.has(m.trainIdx))continue;used.add(m.trainIdx);a.push(...ref.points[m.queryIdx]);b.push(...frame.points[m.trainIdx])}finally{p.delete()}}}finally{matches.delete()}let total=a.length/2;if(total<12)return 0;let src=C.matFromArray(total,1,C.CV_32FC2,a),dst=C.matFromArray(total,1,C.CV_32FC2,b),mask=new C.Mat(),H;try{H=C.findHomography(src,dst,C.RANSAC,4,mask);if(H.empty())return 0;let hits=0,x0=Infinity,y0=Infinity,x1=0,y1=0;for(let i=0;i<total;i++)if(mask.data[i]){hits++;x0=Math.min(x0,a[2*i]);x1=Math.max(x1,a[2*i]);y0=Math.min(y0,a[2*i+1]);y1=Math.max(y1,a[2*i+1])}return hits>=12&&hits/total>=.45&&x1-x0>=ref.w*.22&&y1-y0>=ref.h*.22?hits:0}finally{H?.delete();src.delete();dst.delete();mask.delete()}}
-const originals = ['./СиДжей ест пиццу.jpg', './СиДжей ест лапшу.jpg', './СиДжей возмущается на кота.jpg'];
-
-async function loadOriginals() {
-  busy = true;
-  controls();
-  message.textContent = 'Готовим картинки квеста…';
-  const next = [];
-  try {
-    for (const path of originals) {
-      const image = new Image();
-      image.src = path;
-      try { await image.decode(); }
-      catch { throw new Error('Не удалось открыть ' + path); }
-      next.push(features(image, image.naturalWidth, image.naturalHeight));
-    }
-    refs = next;
-    message.textContent = 'Картинки готовы. Включай камеру!';
-  } catch (e) {
-    next.forEach(ref => ref.desc.delete());
-    message.textContent = e.message + ' Проверь имя файла в репозитории.';
-  } finally {
-    busy = false;
-    controls();
-  }
+const names=`Сонный СиДжей за лекцией
+СиДжей за компьютером
+СиДжей вяжет
+СиДжей за ноутбуком
+СиДжей пишет
+СиДжей медитирует
+СиДжей и новые книги
+СиДжей у кафе
+СиДжей обнаружил тараканов
+СиДжей выбирает сладости
+СиДжей и сгоревший дом
+Школьный СиДжей
+СиДжей убегает от таракана
+СиДжей убегает от пса
+СиДжей и друзья
+СиДжей смотрит тикток
+СиДжей считает копейки
+СиДжей и компьютер в холодильнике
+СиДжей в путешествии
+СиДжей за приставкой
+СиДжей и пустой холодильник
+СиДжей обнимает кота
+СиДжей фоткает кота
+СиДжей наливает колу
+СиДжей пьёт колу
+СиДжей и кроссовки
+СиДжей и готовка
+СиДжей в наушниках
+СиДжей мерит джинсы
+СиДжей возмущается на кота
+СиДжей ест лапшу
+СиДжей ест пиццу
+СиДжей смотрит на кота
+СиДжей слушает Майкла Джексона
+СиДжей среди огня`.split('\n');
+const $=id=>document.getElementById(id),v=$('video'),msg=$('msg'),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d'),found=new Set(),key='cj-progress-35';
+let C,orb,bf,refs=[],stream,timer,busy=true,prev=-1,streak=0,done=false;
+try{for(const n of JSON.parse(localStorage.getItem(key)||'[]'))if(names.includes(n))found.add(n)}catch{}
+function render(){$('count').textContent=`Найдено: ${found.size} из ${names.length}`;$('goal').textContent=found.size>=10?'Цель выполнена! Можно искать дальше.':'Цель: 10 разных картинок.'}
+function buttons(){$('start').disabled=busy||!!stream||refs.length!==names.length;$('stop').disabled=busy||!stream}
+function say(s){try{const u=new SpeechSynthesisUtterance(s.replace(/СиДжей/g,'Си-Джей'));u.lang='ru-RU';const voice=speechSynthesis.getVoices().find(x=>/^ru\b/i.test(x.lang));if(voice)u.voice=voice;speechSynthesis.speak(u)}catch{}}
+$('voice').onclick=()=>say('Голос квеста работает.');render();
+function features(img,w,h){
+ const s=Math.min(1,720/Math.max(w,h));canvas.width=Math.round(w*s);canvas.height=Math.round(h*s);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+ const i=C.imread(canvas),g=new C.Mat(),m=new C.Mat(),k=new C.KeyPointVector(),d=new C.Mat();
+ try{C.cvtColor(i,g,C.COLOR_RGBA2GRAY);orb.detectAndCompute(g,m,k,d);const p=[];for(let j=0;j<k.size();j++){const q=k.get(j).pt;p.push([q.x,q.y])}return {d,p,w:canvas.width,h:canvas.height}}
+ catch(e){d.delete();throw e}finally{i.delete();g.delete();m.delete();k.delete()}
 }
-function stopCamera(){clearInterval(timer);stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;previous=-1;streak=0;controls()}
-function scan(){if(video.readyState<2||!video.videoWidth)return;let frame;try{frame=features(video,video.videoWidth,video.videoHeight);let [best,second]=refs.map((r,id)=>({id,n:score(r,frame)})).sort((a,b)=>b.n-a.n);if(!best.n||best.n<1.25*second.n){previous=-1;streak=0;return}streak=best.id===previous?streak+1:1;previous=best.id;if(streak!==2)return;if(found.has(best.id)){message.textContent='Эта картинка уже засчитана.';return}found.add(best.id);$('count').textContent=`Найдено: ${found.size} из 3`;if(found.size===3){stopCamera();message.textContent='Миссия выполнена!'}else message.textContent='Новая находка!'}catch(e){console.error(e);stopCamera();message.textContent='Сканер остановился. Попробуй обновить страницу.'}finally{frame?.desc.delete()}}
-$('start').onclick=async()=>{busy=true;controls();try{if(!navigator.mediaDevices?.getUserMedia)throw Error('Открой HTTPS-адрес в Safari или Chrome.');stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});video.srcObject=stream;await video.play();message.textContent='Наведи камеру на всю картинку и задержись на секунду.';timer=setInterval(scan,450)}catch(e){stopCamera();message.textContent='Камера не запустилась. '+e.message}finally{busy=false;controls()}};
-$('stop').onclick=()=>{stopCamera();message.textContent='Камера выключена. Находки не сброшены.'};window.addEventListener('pagehide',stopCamera);
-let finished = false;
-let poll, timeout;
-
-function finishLoading(error) {
-  if (finished) return;
-  finished = true;
-  clearInterval(poll);
-  clearTimeout(timeout);
-  if (error) {
-  message.textContent = error;
-  controls();
-} else {
-  loadOriginals();
-  }
+function score(r,f){
+ if(r.d.rows<2||f.d.rows<2)return 0;
+ const matches=new C.DMatchVectorVector(),a=[],b=[],used=new Set();
+ try{bf.knnMatch(r.d,f.d,matches,2);for(let i=0;i<matches.size();i++){
+ const p=matches.get(i);try{if(p.size()<2)continue;const x=p.get(0),y=p.get(1);if(x.distance>=.75*y.distance||used.has(x.trainIdx))continue;used.add(x.trainIdx);a.push(...r.p[x.queryIdx]);b.push(...f.p[x.trainIdx])}finally{p.delete()}
+ }}finally{matches.delete()}
+ const n=a.length/2;if(n<12)return 0;
+ const x=C.matFromArray(n,1,C.CV_32FC2,a),y=C.matFromArray(n,1,C.CV_32FC2,b),mask=new C.Mat();let H;
+ try{H=C.findHomography(x,y,C.RANSAC,4,mask);if(H.empty())return 0;
+ let k=0,l=Infinity,t=Infinity,rr=0,bb=0;
+ for(let i=0;i<n;i++)if(mask.data[i]){k++;l=Math.min(l,a[2*i]);rr=Math.max(rr,a[2*i]);t=Math.min(t,a[2*i+1]);bb=Math.max(bb,a[2*i+1])}
+ return k>=12&&k/n>=.45&&rr-l>=r.w*.22&&bb-t>=r.h*.22?k:0;
+ }finally{H?.delete();x.delete();y.delete();mask.delete()}
 }
-
-function tryStart(lib) {
-  if (finished || typeof lib?.Mat !== 'function') return;
-  try {
-    if (!lib.ORB || !lib.BFMatcher || !lib.findHomography) {
-      throw new Error('В этой версии OpenCV нет нужных функций.');
-    }
-    orb = typeof lib.ORB.create === 'function'
-      ? lib.ORB.create(1200)
-      : new lib.ORB(1200);
-    matcher = typeof lib.BFMatcher.create === 'function'
-      ? lib.BFMatcher.create(lib.NORM_HAMMING, false)
-      : new lib.BFMatcher(lib.NORM_HAMMING, false);
-    C = lib;
-    finishLoading();
-  } catch (e) {
-    finishLoading('Распознавание не запустилось: ' + (e?.message || String(e)));
-  }
+async function image(name){
+ for(const ext of 'jpg png jpeg webp JPG PNG JPEG WEBP'.split(' ')){const i=new Image();i.src='./'+encodeURIComponent(name+'.'+ext);try{await i.decode();return i}catch{}}
+ throw Error('Не удалось открыть: '+name);
 }
-
-function checkOpenCV() {
-  const lib = window.cv;
-  if (typeof lib?.Mat === 'function') {
-    tryStart(lib);
-  } else if (typeof lib?.then === 'function') {
-    lib.then(
-      loaded => { tryStart(loaded); },
-      error => { finishLoading('Ошибка OpenCV: ' + (error?.message || String(error))); }
-    );
-  }
+async function load(){
+ try{for(const name of names){msg.textContent=`Готовим картинки: ${refs.length} из ${names.length}`;const i=await image(name);refs.push(features(i,i.naturalWidth,i.naturalHeight))}msg.textContent='Картинки готовы. Включай камеру!'}
+ catch(e){refs.forEach(r=>r.d.delete());refs=[];msg.textContent=e.message}finally{busy=false;buttons()}
 }
-
-window.Module = {
-  onRuntimeInitialized() { setTimeout(checkOpenCV, 0); },
-  onAbort(reason) { finishLoading('OpenCV остановился: ' + String(reason)); }
-};
-poll = setInterval(() => tryStart(window.cv), 250);
-timeout = setTimeout(() => {
-  finishLoading('OpenCV не запустился за 30 секунд. Попробуй открыть страницу в Chrome.');
-}, 30000);
-</script>
-<script async src="https://docs.opencv.org/4.10.0/opencv.js"
-        onload="checkOpenCV()"
-        onerror="finishLoading('Не удалось скачать OpenCV. Проверь интернет и обнови страницу.')">
-</script>
-</body>
-</html>
+function stop(){clearInterval(timer);stream?.getTracks().forEach(t=>t.stop());stream=null;v.srcObject=null;prev=-1;streak=0;buttons()}
+function scan(){
+ if(!stream||document.hidden||v.readyState<2||!v.videoWidth)return;
+ let f;try{f=features(v,v.videoWidth,v.videoHeight);
+ const [a,b]=refs.map((r,i)=>({i,n:score(r,f)})).sort((p,q)=>q.n-p.n);
+ if(!a.n||a.n<1.25*b.n){prev=-1;streak=0;return}
+ streak=prev===a.i?streak+1:1;prev=a.i;if(streak!==2)return;
+ const n=names[a.i];if(found.has(n)){msg.textContent='Уже засчитана.';return}
+ found.add(n);try{localStorage.setItem(key,JSON.stringify([...found]))}catch{}
+ render();const line='Найдена картинка: '+n;$('last').textContent=line;msg.textContent='Новая находка!';say(line);
+ }catch(e){stop();msg.textContent='Сканер остановился. Включи камеру снова.'}finally{f?.d.delete()}
+}
+$('start').onclick=async()=>{busy=true;buttons();try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});v.srcObject=stream;await v.play();msg.textContent='Наведи камеру на всю картинку.';timer=setInterval(scan,650)}catch(e){stop();msg.textContent='Не удалось включить камеру: '+e.message}finally{busy=false;buttons()}};
+$('stop').onclick=()=>{stop();msg.textContent='Камера выключена.'};addEventListener('pagehide',stop);
+let poll,timeout;
+function finish(error){if(done)return;done=true;clearInterval(poll);clearTimeout(timeout);if(error)msg.textContent=error;else load()}
+function init(lib){if(done||typeof lib?.Mat!=='function')return;try{orb=lib.ORB.create?lib.ORB.create(1200):new lib.ORB(1200);bf=lib.BFMatcher.create?lib.BFMatcher.create(lib.NORM_HAMMING,false):new lib.BFMatcher(lib.NORM_HAMMING,false);C=lib;finish()}catch(e){finish('Ошибка OpenCV: '+e.message)}}
+function check(){const c=window.cv;if(typeof c?.Mat==='function')init(c);else if(typeof c?.then==='function')c.then(init,e=>finish('Ошибка OpenCV: '+e))}
+window.Module={onRuntimeInitialized(){setTimeout(check,0)},onAbort(){finish('OpenCV остановился.')}};
+poll=setInterval(()=>init(window.cv),250);timeout=setTimeout(()=>finish('OpenCV не запустился. Обнови страницу.'),30000);
+</script><script async src="https://docs.opencv.org/4.10.0/opencv.js" onload="check()" onerror="finish('Не удалось загрузить OpenCV.')"></script></body></html>
