@@ -32,5 +32,30 @@ a:focus-visible{outline:2px solid var(--green);outline-offset:4px}
 <section class="step"><span class="number">03</span><div><h2>Получи находку</h2><p>Когда картинка будет распознана, ты увидишь сообщение и услышишь голосовое подтверждение. После этого переходи к следующей.</p></div></section>
 <section class="mission"><strong>★ Основной квест: 10 находок</strong><p>На шкале есть отдельная отметка на десяти картинках. После её достижения основной квест пройден, но поиск можно продолжить до 35 находок.</p></section>
 <a class="back" href="./">← Назад к квесту</a>
+<script>
+let backAudio=null;
+function playBackSound(){
+  try{
+    if(localStorage.getItem('cj-sounds')==='off')return;
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    if(!backAudio)backAudio=new AC();
+    if(backAudio.state==='suspended')backAudio.resume();
+    const now=backAudio.currentTime;
+    [{f:587,t:0,d:.07},{f:784,t:.08,d:.1}].forEach(n=>{
+      const o=backAudio.createOscillator(),g=backAudio.createGain();
+      o.type='triangle';o.frequency.setValueAtTime(n.f,now+n.t);
+      g.gain.setValueAtTime(.0001,now+n.t);
+      g.gain.exponentialRampToValueAtTime(.06,now+n.t+.015);
+      g.gain.exponentialRampToValueAtTime(.0001,now+n.t+n.d);
+      o.connect(g);g.connect(backAudio.destination);
+      o.start(now+n.t);o.stop(now+n.t+n.d+.02);
+    });
+  }catch{}
+}
+document.querySelector('.back').addEventListener('click',e=>{
+  e.preventDefault();playBackSound();
+  setTimeout(()=>{location.href=e.currentTarget.href},150);
+});
+</script>
 </body>
 </html>
