@@ -132,9 +132,11 @@ function say(s){try{if(!('speechSynthesis' in window)||!('SpeechSynthesisUtteran
 let soundsOn=localStorage.getItem('cj-sounds')!=='off',audioCtx=null;
 function updateSoundButton(){$('sfx').textContent=soundsOn?'♫ Звуки: Вкл':'♫ Звуки: Выкл';$('sfx').classList.toggle('off',!soundsOn);$('sfx').setAttribute('aria-pressed',String(soundsOn))}
 function unlockAudio(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!audioCtx)audioCtx=new AC();if(audioCtx.state==='suspended')audioCtx.resume()}catch{}}
-function sfx(kind){if(!soundsOn)return;try{unlockAudio();if(!audioCtx)return;const now=audioCtx.currentTime;const notes=kind==='found'?[{f:110,t:0,d:.18,v:.16},{f:440,t:.08,d:.16,v:.09},{f:660,t:.19,d:.22,v:.08}]:kind==='repeat'?[{f:185,t:0,d:.09,v:.09},{f:145,t:.12,d:.11,v:.07}]:kind==='stop'?[{f:330,t:0,d:.13,v:.07},{f:220,t:.12,d:.2,v:.07}]:[{f:330,t:0,d:.1,v:.07},{f:494,t:.1,d:.14,v:.07}];for(const n of notes){const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=kind==='found'?'sawtooth':'triangle';o.frequency.setValueAtTime(n.f,now+n.t);g.gain.setValueAtTime(.0001,now+n.t);g.gain.exponentialRampToValueAtTime(n.v,now+n.t+.015);g.gain.exponentialRampToValueAtTime(.0001,now+n.t+n.d);o.connect(g);g.connect(audioCtx.destination);o.start(now+n.t);o.stop(now+n.t+n.d+.02)}}catch{}}
-$('sfx').onclick=()=>{soundsOn=!soundsOn;try{localStorage.setItem('cj-sounds',soundsOn?'on':'off')}catch{};updateSoundButton();if(soundsOn){unlockAudio();sfx('start')}};
-$('voice').onclick=()=>say('Голос квеста работает.');updateSoundButton();render();
+function sfx(kind){if(!soundsOn)return;try{unlockAudio();if(!audioCtx)return;const now=audioCtx.currentTime;const patterns={found:[{f:110,t:0,d:.18,v:.16},{f:440,t:.08,d:.16,v:.09},{f:660,t:.19,d:.22,v:.08}],repeat:[{f:185,t:0,d:.09,v:.09},{f:145,t:.12,d:.11,v:.07}],start:[{f:330,t:0,d:.1,v:.07},{f:494,t:.1,d:.14,v:.07}],stop:[{f:330,t:0,d:.13,v:.07},{f:220,t:.12,d:.2,v:.07}],startButton:[{f:440,t:0,d:.07,v:.065},{f:660,t:.08,d:.12,v:.07}],stopButton:[{f:370,t:0,d:.08,v:.065},{f:247,t:.09,d:.13,v:.07}],voiceButton:[{f:523,t:0,d:.07,v:.06},{f:392,t:.09,d:.1,v:.06}],resetButton:[{f:294,t:0,d:.08,v:.06},{f:220,t:.09,d:.08,v:.06},{f:165,t:.18,d:.12,v:.06}],toggleButton:[{f:587,t:0,d:.07,v:.06},{f:784,t:.08,d:.1,v:.06}]};const notes=patterns[kind]||patterns.toggleButton;for(const n of notes){const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=kind==='found'?'sawtooth':'triangle';o.frequency.setValueAtTime(n.f,now+n.t);g.gain.setValueAtTime(.0001,now+n.t);g.gain.exponentialRampToValueAtTime(n.v,now+n.t+.015);g.gain.exponentialRampToValueAtTime(.0001,now+n.t+n.d);o.connect(g);g.connect(audioCtx.destination);o.start(now+n.t);o.stop(now+n.t+n.d+.02)}}catch{}}
+$('sfx').onclick=()=>{soundsOn=!soundsOn;try{localStorage.setItem('cj-sounds',soundsOn?'on':'off')}catch{};updateSoundButton();if(soundsOn){unlockAudio()}};
+$('voice').onclick=()=>say('Голос квеста работает.');
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const kind={start:'startButton',stop:'stopButton',voice:'voiceButton',reset:'resetButton',sfx:'toggleButton'}[b.id]||'toggleButton';if(b.id==='sfx'&&!soundsOn)return;sfx(kind)});
+updateSoundButton();render();
 function features(img,w,h){
  const s=Math.min(1,720/Math.max(w,h));canvas.width=Math.round(w*s);canvas.height=Math.round(h*s);ctx.drawImage(img,0,0,canvas.width,canvas.height);
  const i=C.imread(canvas),g=new C.Mat(),m=new C.Mat(),k=new C.KeyPointVector(),d=new C.Mat();
@@ -206,8 +208,8 @@ function scan(){
  render();const line='Найдена картинка: '+n;$('last').textContent=line;msg.textContent='Новая находка!';sfx('found');say('Засчитано! '+n);
  }catch(e){stop();msg.textContent='Сканер остановился. Включи камеру снова.'}finally{f?.d.delete()}
 }
-$('start').onclick=async()=>{busy=true;buttons();try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});v.srcObject=stream;unlockAudio();sfx('start');await v.play();msg.textContent='Наведи камеру на всю картинку.';timer=setInterval(scan,650)}catch(e){stop();msg.textContent='Не удалось включить камеру: '+e.message}finally{busy=false;buttons()}};
-$('stop').onclick=()=>{stop();sfx('stop');msg.textContent='Камера выключена.'};addEventListener('pagehide',stop);
+$('start').onclick=async()=>{busy=true;buttons();try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});v.srcObject=stream;unlockAudio();await v.play();msg.textContent='Наведи камеру на всю картинку.';timer=setInterval(scan,650)}catch(e){stop();msg.textContent='Не удалось включить камеру: '+e.message}finally{busy=false;buttons()}};
+$('stop').onclick=()=>{stop();msg.textContent='Камера выключена.'};addEventListener('pagehide',stop);
 $('reset').onclick = () => {
   if (!found.size) return;
   if (!confirm('Сбросить все находки на этом устройстве?')) return;
