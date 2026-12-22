@@ -7,45 +7,45 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg">
 <style>
-:root{color-scheme:dark;--bg:#090f0d;--panel:#111b17;--line:#294535;--green:#8cff65;--muted:#9bb0a1;--white:#f2f7f3}
+:root{color-scheme:dark;--bg:#10100d;--panel:#1b1a14;--line:#66552d;--green:#a6d64f;--gold:#f2c94c;--muted:#c0b99e;--white:#fff4d6}
 *{box-sizing:border-box}
-body{margin:0 auto;padding:24px 16px 40px;max-width:560px;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#25432d 0%,#101b15 38%,var(--bg) 75%);color:var(--white);font:16px/1.5 system-ui,-apple-system,sans-serif}
+body{margin:0 auto;padding:24px 16px 40px;max-width:560px;min-height:100vh;background:linear-gradient(155deg,#252315 0%,#11120e 48%,#080907 100%);color:var(--white);font:16px/1.5 Impact,'Arial Narrow',system-ui,sans-serif;letter-spacing:.15px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 22px}
 .brand{display:flex;align-items:center;gap:11px}
-.brand-mark{display:grid;place-items:center;width:42px;height:42px;border:1px solid #5b965d;border-radius:13px;background:#1a3021;color:var(--green);font-size:23px;box-shadow:0 0 24px #70e75c22}
+.brand-mark{display:grid;place-items:center;width:42px;height:42px;border:2px solid var(--gold);border-radius:4px;background:#242316;color:var(--gold);font-size:23px;box-shadow:3px 3px 0 #000}
 h1{margin:0;font-size:clamp(23px,6vw,29px);line-height:1.1;letter-spacing:-.7px}
-.eyebrow{display:block;margin-bottom:3px;color:var(--green);font-size:10px;font-weight:800;letter-spacing:2px}
-.help-link{padding:9px 12px;border:1px solid var(--line);border-radius:10px;color:#c5d8ca;text-decoration:none;font-size:13px;font-weight:650}
-.panel{padding:17px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#17251e,#101914);box-shadow:0 12px 35px #0003}
+.eyebrow{display:block;margin-bottom:3px;color:var(--gold);font-size:10px;font-weight:900;letter-spacing:2px;text-shadow:1px 1px #000}
+.help-link{padding:9px 12px;border:1px solid var(--gold);border-radius:3px;background:#282719;color:var(--gold);text-decoration:none;font-size:13px;font-weight:800;text-transform:uppercase;box-shadow:2px 2px 0 #000}
+.panel{padding:17px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:4px;background:linear-gradient(145deg,#29271b,#171710);box-shadow:5px 6px 0 #0008,0 12px 35px #0005}
 .progress-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.section-label{color:var(--muted);font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}
+.section-label{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;text-shadow:1px 1px #000}
 #count{margin:5px 0 0;font-size:27px;line-height:1.2;font-weight:800;letter-spacing:-.6px}
 .progress-number{color:var(--green);font-size:14px;font-weight:800}
-.progress-track{height:9px;margin:15px 0 10px;overflow:hidden;border-radius:20px;background:#26362b}
-.progress-fill{width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#4fbf53,var(--green));box-shadow:0 0 14px #8cff6580;transition:width .35s ease}
+.progress-wrap{position:relative;margin:23px 0 10px}.progress-track{height:12px;margin:0;overflow:hidden;border:1px solid #82713b;border-radius:2px;background:#373326;box-shadow:inset 0 2px 5px #000}
+.progress-fill{width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#6b9b2d,var(--green),var(--gold));box-shadow:0 0 12px #f2c94c70;transition:width .35s ease}.milestone{position:absolute;z-index:3;left:28.5714%;top:-5px;width:3px;height:22px;background:var(--gold);box-shadow:0 0 0 1px #171710,0 0 9px #f2c94c}.milestone:before{content:'10';position:absolute;left:50%;bottom:23px;transform:translateX(-50%);padding:1px 5px;border:1px solid var(--gold);border-radius:2px;background:#252315;color:var(--gold);font-size:10px;font-weight:900;line-height:1.5}.milestone-reached{background:#fff!important;box-shadow:0 0 0 1px var(--gold),0 0 13px var(--gold)}.milestone-reached:before{background:var(--gold);color:#171710}
 #goal{margin:0;color:#b5c7b9;font-size:13px}
 .camera-panel{margin-top:15px;padding:13px}
 .camera-head{display:flex;align-items:center;justify-content:space-between;margin:1px 2px 11px}
 .live-tag{display:inline-flex;align-items:center;gap:7px;color:#b9d1bf;font-size:11px;font-weight:800;letter-spacing:1.2px}
 .live-dot{width:7px;height:7px;border-radius:50%;background:#68766b}
-.camera-frame{position:relative;overflow:hidden;min-height:190px;border:1px solid #365642;border-radius:13px;background:#050907}
+.camera-frame{position:relative;overflow:hidden;min-height:190px;border:2px solid #766334;border-radius:3px;background:#050907}
 .camera-frame:before,.camera-frame:after{position:absolute;z-index:2;inset:10px;content:"";pointer-events:none}
 .camera-frame:before{border-top:2px solid #8cff65;border-left:2px solid #8cff65;width:24px;height:24px}
 .camera-frame:after{inset:auto 10px 10px auto;border-right:2px solid #8cff65;border-bottom:2px solid #8cff65;width:24px;height:24px}
 video{display:block;width:100%;max-height:54vh;min-height:190px;object-fit:cover}
 .scan-line{position:absolute;z-index:2;top:50%;left:8%;right:8%;height:1px;background:#8cff6570;box-shadow:0 0 12px #8cff65;pointer-events:none}
-.status-panel{display:flex;align-items:flex-start;gap:11px;margin-top:13px;padding:13px 14px;border:1px solid #294535;border-radius:13px;background:#0d1711}
+.status-panel{display:flex;align-items:flex-start;gap:11px;margin-top:13px;padding:13px 14px;border:1px solid #61552f;border-radius:3px;background:#14150f}
 .status-icon{display:grid;place-items:center;flex:0 0 28px;height:28px;border-radius:9px;background:#203b27;color:var(--green);font-weight:900}
 #msg{margin:1px 0 0;color:#d2e2d5;font-size:14px}
 #last{min-height:0;margin:12px 2px 0;color:var(--green);font-size:15px}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}
-button{min-height:49px;margin:0;padding:11px 13px;border:1px solid #426b49;border-radius:12px;background:#1b3322;color:#eaffeb;font:inherit;font-size:14px;font-weight:750;cursor:pointer;transition:transform .12s,background .12s,border-color .12s}
+button{min-height:49px;margin:0;padding:11px 13px;border:1px solid #8a783e;border-radius:3px;background:#35301d;color:#fff2c4;font:inherit;font-size:14px;font-weight:850;cursor:pointer;text-transform:uppercase;box-shadow:3px 3px 0 #000;transition:transform .12s,background .12s,border-color .12s}
 button:active{transform:scale(.98)}
 button:disabled{opacity:.42;cursor:not-allowed}
-#start{background:var(--green);border-color:var(--green);color:#102012}
-#stop{background:#1b2820;border-color:#35483a}
-#voice{background:#17251e}
-#reset{background:transparent;border-color:#3a453d;color:#b9c5bc}
+#start{background:var(--gold);border-color:#ffe27a;color:#171710}
+#stop{background:#29271c;border-color:#61552f}
+#voice{background:#26291b}
+#reset{background:transparent;border-color:#655d43;color:#c6bea5}
 button:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 .quest-loading{white-space:nowrap}
 .quest-dot-2{animation:quest-dot-two 1.2s step-end infinite}
@@ -69,7 +69,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offs
     <div><div class="section-label">Твой прогресс</div><h2 id="count"></h2></div>
     <span class="progress-number" id="progress-label">0%</span>
   </div>
-  <div class="progress-track" role="progressbar" aria-label="Найденные картинки" aria-valuemin="0" aria-valuemax="35" aria-valuenow="0" id="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+  <div class="progress-wrap"><div class="progress-track" role="progressbar" aria-label="Найденные картинки" aria-valuemin="0" aria-valuemax="35" aria-valuenow="0" id="progress-track"><div class="progress-fill" id="progress-fill"></div></div><span class="milestone" id="milestone" aria-label="Основной квест: 10 из 35"></span></div>
   <p id="goal"></p>
 </section>
 <section class="panel camera-panel" aria-label="Сканер">
@@ -123,7 +123,7 @@ const names=`Сонный СиДжей за лекцией
 const $=id=>document.getElementById(id),v=$('video'),msg=$('msg'),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d'),found=new Set(),key='cj-progress-35';
 let C,orb,bf,refs=[],stream,timer,busy=true,prev=-1,streak=0,done=false;
 try{for(const n of JSON.parse(localStorage.getItem(key)||'[]'))if(names.includes(n))found.add(n)}catch{}
-function render(){const pct=Math.round(100*found.size/names.length);$('count').textContent=`Найдено: ${found.size} из ${names.length}`;$('goal').textContent=found.size>=10?'Цель выполнена! Можно искать дальше.':'Цель: 10 разных картинок.';$('progress-fill').style.width=pct+'%';$('progress-label').textContent=pct+'%';$('progress-track').setAttribute('aria-valuenow',found.size)}
+function render(){const pct=Math.round(100*found.size/names.length);$('count').textContent=`Найдено: ${found.size} из ${names.length}`;$('goal').textContent=found.size>=10?'★ ОСНОВНОЙ КВЕСТ ПРОЙДЕН! Дополнительные задания продолжаются до 35.':'Контрольная точка: 10 находок — основной квест.';$('progress-fill').style.width=pct+'%';$('progress-label').textContent=pct+'%';$('progress-track').setAttribute('aria-valuenow',found.size);$('milestone').classList.toggle('milestone-reached',found.size>=10)}
 function buttons(){$('start').disabled=busy||!!stream||refs.length!==names.length;$('stop').disabled=busy||!stream}
 function say(s){try{const u=new SpeechSynthesisUtterance(s.replace(/СиДжей/g,'Си-Джей'));u.lang='ru-RU';const voice=speechSynthesis.getVoices().find(x=>/^ru\b/i.test(x.lang));if(voice)u.voice=voice;speechSynthesis.speak(u)}catch{}}
 $('voice').onclick=()=>say('Голос квеста работает.');render();
