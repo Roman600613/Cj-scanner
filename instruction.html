@@ -1,26 +1,36 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Как играть — Где СиДжей?</title>
-  <style>
-    body {
-      max-width: 540px;
-      margin: 20px auto;
-      padding: 0 16px;
-      background: #171c19;
-      color: white;
-      font: 17px/1.5 system-ui;
-    }
-    a { color: white; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Как играть — Где СиДжей?</title>
+<style>
+:root{color-scheme:dark;--gold:#f2c94c;--green:#a6d64f;--ink:#10100d;--panel:#242217;--line:#66552d;--text:#fff4d6;--muted:#c0b99e}
+*{box-sizing:border-box}
+body{max-width:560px;min-height:100vh;margin:0 auto;padding:24px 16px 40px;background:linear-gradient(155deg,#252315 0%,#11120e 48%,#080907 100%);color:var(--text);font:16px/1.6 Impact,'Arial Narrow',system-ui,sans-serif;letter-spacing:.15px}
+header{display:flex;align-items:center;gap:12px;margin:2px 0 24px}
+.mark{display:grid;place-items:center;flex:0 0 44px;height:44px;border:2px solid var(--gold);background:#242316;color:var(--gold);font-size:24px;box-shadow:3px 3px 0 #000}
+.eyebrow{display:block;color:var(--gold);font-size:10px;font-weight:900;letter-spacing:2px}
+h1{margin:0;font-size:clamp(27px,7vw,34px);line-height:1.1;text-transform:uppercase;text-shadow:2px 2px #000}
+.intro{margin:0 0 18px;color:var(--muted);font:14px/1.5 system-ui,sans-serif}
+.step{display:flex;gap:13px;margin:12px 0;padding:15px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:4px;background:linear-gradient(145deg,#29271b,#171710);box-shadow:4px 5px 0 #0008}
+.number{display:grid;place-items:center;flex:0 0 32px;height:32px;border:1px solid var(--gold);background:#37301a;color:var(--gold);font-weight:900}
+.step h2{margin:0 0 4px;color:var(--gold);font-size:16px;line-height:1.25;text-transform:uppercase}
+.step p{margin:0;color:#eee5c9;font:14px/1.55 system-ui,sans-serif}
+.mission{margin-top:18px;padding:15px;border:1px solid #8a783e;background:#292719;text-align:center;box-shadow:4px 5px 0 #0008}
+.mission strong{display:block;color:var(--gold);font-size:15px;letter-spacing:1px;text-transform:uppercase}
+.mission p{margin:5px 0 0;color:#e9dfbf;font:13px/1.5 system-ui,sans-serif}
+.back{display:inline-block;margin-top:23px;padding:11px 15px;border:1px solid var(--gold);border-radius:3px;background:var(--gold);color:#171710;text-decoration:none;font-weight:900;text-transform:uppercase;box-shadow:3px 3px 0 #000}
+a:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+</style>
 </head>
 <body>
-  <h1>Как играть</h1>
-  <p>1. Дождись загрузки квеста и нажми кнопку "включить камеру".</p>
-  <p>2. Для срабатывания кнопок и засчитывания картинок может потребоваться до 5 секунд.</p>
-  <p>3. Когда услышишь или увидишь засчитывание, можно искать следующую картинку.</p>
-  <a href="./">← Назад к квесту</a>
+<header><div class="mark" aria-hidden="true">⌖</div><div><span class="eyebrow">CJ SEARCH PROJECT • MISSION BRIEF</span><h1>Как играть</h1></div></header>
+<p class="intro">Краткий инструктаж перед началом охоты за СиДжеем.</p>
+<section class="step"><span class="number">01</span><div><h2>Запусти сканер</h2><p>Дождись загрузки квеста, затем нажми «Включить камеру». Разреши браузеру доступ к камере, если появится запрос.</p></div></section>
+<section class="step"><span class="number">02</span><div><h2>Найди цель</h2><p>Наведи камеру на картинку целиком и постарайся держать телефон неподвижно. Распознавание может занять несколько секунд.</p></div></section>
+<section class="step"><span class="number">03</span><div><h2>Получи находку</h2><p>Когда картинка будет распознана, ты увидишь сообщение и услышишь голосовое подтверждение. После этого переходи к следующей.</p></div></section>
+<section class="mission"><strong>★ Основной квест: 10 находок</strong><p>На шкале есть отдельная отметка на десяти картинках. После её достижения основной квест пройден, но поиск можно продолжить до 35 находок.</p></section>
+<a class="back" href="./">← Назад к квесту</a>
 </body>
 </html>
