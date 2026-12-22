@@ -49,8 +49,10 @@ function playBackSound(){
   }catch{}
 }
 document.querySelector('.back').addEventListener('click',e=>{
-  e.preventDefault();playBackSound();
-  setTimeout(()=>{location.href=e.currentTarget.href},150);
+  e.preventDefault();
+  const destination=e.currentTarget.href;
+  playBackSound();
+  setTimeout(()=>{window.location.assign(destination)},150);
 });
 </script>
 </body>
