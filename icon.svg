@@ -1,5 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="96" fill="#171c19"/>
-  <path d="M112 192v-80h80m128 0h80v80m0 128v80h-80m-128 0h-80v-80" fill="none" stroke="#b6ef88" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="256" y="281" text-anchor="middle" font-family="sans-serif" font-size="88" font-weight="bold" fill="#fff">CJ</text>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#51206f"/>
+      <stop offset=".52" stop-color="#e45b69"/>
+      <stop offset="1" stop-color="#ffb84d"/>
+    </linearGradient>
+    <linearGradient id="shirt" x2="0" y2="1">
+      <stop stop-color="#fff8e6"/>
+      <stop offset="1" stop-color="#c9c4b5"/>
+    </linearGradient>
+    <linearGradient id="green" x2="0" y2="1">
+      <stop stop-color="#d5ff54"/>
+      <stop offset="1" stop-color="#83bd27"/>
+    </linearGradient>
+    <clipPath id="round"><rect x="12" y="12" width="488" height="488" rx="76"/></clipPath>
+  </defs>
+  <g clip-path="url(#round)">
+    <rect width="512" height="512" fill="#17130f"/>
+    <rect width="512" height="390" fill="url(#sky)"/>
+    <circle cx="260" cy="250" r="118" fill="#ffd46b" opacity=".22"/>
+    <path d="M0 312 62 275 95 299 140 258 190 300 236 265 280 300 332 260 385 300 430 267 512 310V410H0Z" fill="#56345f" opacity=".85"/>
+    <path d="M0 350h55v-65h24v65h28v-92h34v92h34v-55h25v55h34v-104h37v104h31v-72h28v72h34v-95h39v95h29v-58h28v58h32v70H0Z" fill="#35283f"/>
+    <g fill="#171b17">
+      <path d="M40 265Q26 178 8 118q47 40 56 93 4-74 65-121-25 57-45 117 45-52 105-59-58 35-92 83 45-23 91-14-73 16-117 66Z"/>
+      <path d="M405 265q28-77 20-142 34 48 28 97 23-63 66-83-37 47-49 99 30-29 66-30-51 26-78 67Z"/>
+    </g>
+    <g fill="#111">
+      <path d="M355 108q45-28 91 0l-10 5q-35-16-70 0Z"/>
+      <path d="m391 106 5-18 4 18m23 0 5-18 4 18" />
+    </g>
+    <!-- CJ-inspired portrait silhouette -->
+    <path d="M110 420q12-91 74-119l44-18 92 0 50 22q57 29 70 115Z" fill="#8d3e25" stroke="#17110e" stroke-width="8"/>
+    <path d="M178 315q34-30 60-36l37 28 36-28q32 8 59 36l-18 105H191Z" fill="url(#shirt)" stroke="#17110e" stroke-width="7"/>
+    <path d="M213 111q17-47 73-49 68-2 86 55l-5 102q-9 58-67 77-56-9-78-59-20-45-9-126Z" fill="#a95430" stroke="#17110e" stroke-width="8"/>
+    <path d="M208 137q5-76 82-80 68-2 87 60-28-21-60-17-40 5-58-11-18 29-51 48Z" fill="#17110e"/>
+    <path d="M245 157q19-12 39 0m35 0q20-12 38 0" fill="none" stroke="#17110e" stroke-width="8" stroke-linecap="round"/>
+    <path d="M295 197q20 13 39 0" fill="none" stroke="#301710" stroke-width="7" stroke-linecap="round"/>
+    <path d="M272 229q35 24 72-1-8 39-39 40-28-1-33-39Z" fill="#17110e"/>
+    <path d="M287 231q20 9 42 0" fill="none" stroke="#f1b18a" stroke-width="4"/>
+    <!-- scanner frame -->
+    <path d="M48 88V48h42M422 48h42v40M464 422v42h-42M90 464H48v-42" fill="none" stroke="#fff4d6" stroke-width="12" stroke-linecap="square"/>
+    <path d="M0 342H512" stroke="#67d9ff" stroke-width="4" opacity=".8"/>
+    <rect y="366" width="512" height="146" fill="#100f0d" opacity=".88"/>
+    <text x="256" y="420" text-anchor="middle" font-family="Impact,Arial Narrow,sans-serif" font-size="54" font-weight="900" fill="#fff4d6" stroke="#090807" stroke-width="8" paint-order="stroke">ГДЕ</text>
+    <text x="256" y="476" text-anchor="middle" font-family="Impact,Arial Narrow,sans-serif" font-size="54" font-weight="900" fill="url(#green)" stroke="#090807" stroke-width="9" paint-order="stroke">СИДЖЕЙ?</text>
+    <rect x="8" y="8" width="496" height="496" rx="80" fill="none" stroke="#a34bff" stroke-width="12"/>
+    <rect x="19" y="19" width="474" height="474" rx="70" fill="none" stroke="#f3c94c" stroke-width="3" opacity=".75"/>
+  </g>
 </svg>
