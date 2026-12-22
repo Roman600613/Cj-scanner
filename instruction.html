@@ -17,9 +17,6 @@ h1{margin:0;font-size:clamp(27px,7vw,34px);line-height:1.1;text-transform:upperc
 .number{display:grid;place-items:center;flex:0 0 32px;height:32px;border:1px solid var(--gold);background:#37301a;color:var(--gold);font-weight:900}
 .step h2{margin:0 0 4px;color:var(--gold);font-size:16px;line-height:1.25;text-transform:uppercase}
 .step p{margin:0;color:#eee5c9;font:14px/1.55 system-ui,sans-serif}
-.mission{margin-top:18px;padding:15px;border:1px solid #8a783e;background:#292719;text-align:center;box-shadow:4px 5px 0 #0008}
-.mission strong{display:block;color:var(--gold);font-size:15px;letter-spacing:1px;text-transform:uppercase}
-.mission p{margin:5px 0 0;color:#e9dfbf;font:13px/1.5 system-ui,sans-serif}
 .back{display:inline-block;margin-top:23px;padding:11px 15px;border:1px solid var(--gold);border-radius:3px;background:var(--gold);color:#171710;text-decoration:none;font-weight:900;text-transform:uppercase;box-shadow:3px 3px 0 #000}
 a:focus-visible{outline:2px solid var(--green);outline-offset:4px}
 </style>
@@ -30,7 +27,6 @@ a:focus-visible{outline:2px solid var(--green);outline-offset:4px}
 <section class="step"><span class="number">01</span><div><h2>Запусти сканер</h2><p>Дождись загрузки квеста, затем нажми «Включить камеру». Разреши браузеру доступ к камере, если появится запрос.</p></div></section>
 <section class="step"><span class="number">02</span><div><h2>Найди цель</h2><p>Наведи камеру на картинку целиком и постарайся держать телефон неподвижно. Распознавание может занять несколько секунд.</p></div></section>
 <section class="step"><span class="number">03</span><div><h2>Получи находку</h2><p>Когда картинка будет распознана, ты увидишь сообщение и услышишь голосовое подтверждение. После этого переходи к следующей.</p></div></section>
-<section class="mission"><strong>★ Основной квест: 10 находок</strong><p>На шкале есть отдельная отметка на десяти картинках. После её достижения основной квест пройден, но поиск можно продолжить до 35 находок.</p></section>
 <a class="back" href="./">← Назад к квесту</a>
 <script>
 let backAudio=null;
