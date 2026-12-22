@@ -136,6 +136,7 @@ function sfx(kind){if(!soundsOn)return;try{unlockAudio();if(!audioCtx)return;con
 $('sfx').onclick=()=>{soundsOn=!soundsOn;try{localStorage.setItem('cj-sounds',soundsOn?'on':'off')}catch{};updateSoundButton();if(soundsOn){unlockAudio()}};
 $('voice').onclick=()=>say('Голос квеста работает.');
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const kind={start:'startButton',stop:'stopButton',voice:'voiceButton',reset:'resetButton',sfx:'toggleButton'}[b.id]||'toggleButton';if(b.id==='sfx'&&!soundsOn)return;sfx(kind)});
+document.addEventListener('click',e=>{const a=e.target.closest('a.help-link');if(!a)return;if(!soundsOn)return;e.preventDefault();sfx('toggleButton');setTimeout(()=>{location.href=a.href},150)});
 updateSoundButton();render();
 function features(img,w,h){
  const s=Math.min(1,720/Math.max(w,h));canvas.width=Math.round(w*s);canvas.height=Math.round(h*s);ctx.drawImage(img,0,0,canvas.width,canvas.height);
