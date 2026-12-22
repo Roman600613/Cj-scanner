@@ -92,14 +92,17 @@ function features(img,w,h){
  try{C.cvtColor(i,g,C.COLOR_RGBA2GRAY);orb.detectAndCompute(g,m,k,d);const p=[];for(let j=0;j<k.size();j++){const q=k.get(j).pt;p.push([q.x,q.y])}return {d,p,w:canvas.width,h:canvas.height}}
  catch(e){d.delete();throw e}finally{i.delete();g.delete();m.delete();k.delete()}
 }
-function score(r,f){
- if(r.d.rows<2||f.d.rows<2)return 0;
+function candidateMatches(r,f){
+ if(r.d.rows<2||f.d.rows<2)return null;
  const matches=new C.DMatchVectorVector(),a=[],b=[],used=new Set();
  try{bf.knnMatch(r.d,f.d,matches,2);for(let i=0;i<matches.size();i++){
  const p=matches.get(i);try{if(p.size()<2)continue;const x=p.get(0),y=p.get(1);if(x.distance>=.75*y.distance||used.has(x.trainIdx))continue;used.add(x.trainIdx);a.push(...r.p[x.queryIdx]);b.push(...f.p[x.trainIdx])}finally{p.delete()}
  }}finally{matches.delete()}
- const n=a.length/2;if(n<12)return 0;
- const x=C.matFromArray(n,1,C.CV_32FC2,a),y=C.matFromArray(n,1,C.CV_32FC2,b),mask=new C.Mat();let H;
+ return a.length>=24?{a,b,n:a.length/2}:null;
+}
+function score(r,c){
+ if(!c)return 0;
+ const {a,b,n}=c,x=C.matFromArray(n,1,C.CV_32FC2,a),y=C.matFromArray(n,1,C.CV_32FC2,b),mask=new C.Mat();let H;
  try{H=C.findHomography(x,y,C.RANSAC,4,mask);if(H.empty())return 0;
  let k=0,l=Infinity,t=Infinity,rr=0,bb=0;
  for(let i=0;i<n;i++)if(mask.data[i]){k++;l=Math.min(l,a[2*i]);rr=Math.max(rr,a[2*i]);t=Math.min(t,a[2*i+1]);bb=Math.max(bb,a[2*i+1])}
@@ -143,8 +146,9 @@ function stop(){clearInterval(timer);stream?.getTracks().forEach(t=>t.stop());st
 function scan(){
  if(!stream||document.hidden||v.readyState<2||!v.videoWidth)return;
  let f;try{f=features(v,v.videoWidth,v.videoHeight);
- const [a,b]=refs.map((r,i)=>({i,n:score(r,f)})).sort((p,q)=>q.n-p.n);
- if(!a.n||a.n<1.25*b.n){prev=-1;streak=0;return}
+ const candidates=refs.map((r,i)=>({i,c:candidateMatches(r,f)})).filter(x=>x.c).sort((p,q)=>q.c.n-p.c.n).slice(0,8);
+ const [a,b]=candidates.map(x=>({i:x.i,n:score(refs[x.i],x.c)})).sort((p,q)=>q.n-p.n);
+ if(!a||!a.n||a.n<1.25*(b?.n||0)){prev=-1;streak=0;return}
  streak=prev===a.i?streak+1:1;prev=a.i;if(streak!==2)return;
  const n=names[a.i];if(found.has(n)){msg.textContent='Уже засчитана.';return}
  found.add(n);try{localStorage.setItem(key,JSON.stringify([...found]))}catch{}
