@@ -46,6 +46,8 @@ button:disabled{opacity:.42;cursor:not-allowed}
 #stop{background:#29271c;border-color:#61552f}
 #voice{background:#26291b}
 #reset{background:transparent;border-color:#655d43;color:#c6bea5}
+#sfx{grid-column:1/-1;background:#20251a;border-color:#647a3c;color:#c5e28c}
+#sfx.off{background:#24221b;border-color:#655d43;color:#aaa28c}
 button:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 .quest-loading{white-space:nowrap}
 .quest-dot-2{animation:quest-dot-two 1.2s step-end infinite}
@@ -83,6 +85,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offs
   <button id="stop" disabled>■ Выключить камеру</button>
   <button id="voice">♫ Проверить голос</button>
   <button id="reset" type="button">↺ Сбросить прогресс</button>
+  <button id="sfx" type="button" aria-pressed="true">♫ Звуки: Вкл</button>
 </div>
 <script>
 const names=`Сонный СиДжей за лекцией
@@ -126,7 +129,12 @@ try{for(const n of JSON.parse(localStorage.getItem(key)||'[]'))if(names.includes
 function render(){const pct=Math.round(100*found.size/names.length);$('count').textContent=`Найдено: ${found.size} из ${names.length}`;$('goal').textContent=found.size>=10?'★ ОСНОВНОЙ КВЕСТ ПРОЙДЕН! Дополнительные задания продолжаются до 35.':'Контрольная точка: 10 находок — основной квест.';$('progress-fill').style.width=pct+'%';$('progress-label').textContent=pct+'%';$('progress-track').setAttribute('aria-valuenow',found.size);$('milestone').classList.toggle('milestone-reached',found.size>=10)}
 function buttons(){$('start').disabled=busy||!!stream||refs.length!==names.length;$('stop').disabled=busy||!stream}
 function say(s){try{if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s.replace(/СиДжей/g,'Си-Джей'));u.lang='ru-RU';u.rate=1;u.pitch=1;const voices=speechSynthesis.getVoices();const voice=voices.find(x=>/^ru(?:-|$)/i.test(x.lang));if(voice)u.voice=voice;speechSynthesis.speak(u)}catch{}}
-$('voice').onclick=()=>say('Голос квеста работает.');render();
+let soundsOn=localStorage.getItem('cj-sounds')!=='off',audioCtx=null;
+function updateSoundButton(){$('sfx').textContent=soundsOn?'♫ Звуки: Вкл':'♫ Звуки: Выкл';$('sfx').classList.toggle('off',!soundsOn);$('sfx').setAttribute('aria-pressed',String(soundsOn))}
+function unlockAudio(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!audioCtx)audioCtx=new AC();if(audioCtx.state==='suspended')audioCtx.resume()}catch{}}
+function sfx(kind){if(!soundsOn)return;try{unlockAudio();if(!audioCtx)return;const now=audioCtx.currentTime;const notes=kind==='found'?[{f:110,t:0,d:.18,v:.16},{f:440,t:.08,d:.16,v:.09},{f:660,t:.19,d:.22,v:.08}]:kind==='repeat'?[{f:185,t:0,d:.09,v:.09},{f:145,t:.12,d:.11,v:.07}]:kind==='stop'?[{f:330,t:0,d:.13,v:.07},{f:220,t:.12,d:.2,v:.07}]:[{f:330,t:0,d:.1,v:.07},{f:494,t:.1,d:.14,v:.07}];for(const n of notes){const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=kind==='found'?'sawtooth':'triangle';o.frequency.setValueAtTime(n.f,now+n.t);g.gain.setValueAtTime(.0001,now+n.t);g.gain.exponentialRampToValueAtTime(n.v,now+n.t+.015);g.gain.exponentialRampToValueAtTime(.0001,now+n.t+n.d);o.connect(g);g.connect(audioCtx.destination);o.start(now+n.t);o.stop(now+n.t+n.d+.02)}}catch{}}
+$('sfx').onclick=()=>{soundsOn=!soundsOn;try{localStorage.setItem('cj-sounds',soundsOn?'on':'off')}catch{};updateSoundButton();if(soundsOn){unlockAudio();sfx('start')}};
+$('voice').onclick=()=>say('Голос квеста работает.');updateSoundButton();render();
 function features(img,w,h){
  const s=Math.min(1,720/Math.max(w,h));canvas.width=Math.round(w*s);canvas.height=Math.round(h*s);ctx.drawImage(img,0,0,canvas.width,canvas.height);
  const i=C.imread(canvas),g=new C.Mat(),m=new C.Mat(),k=new C.KeyPointVector(),d=new C.Mat();
@@ -193,13 +201,13 @@ function scan(){
  if(!a||!a.n||a.n<1.25*(b?.n||0)){prev=-1;streak=0;repeatedAnnounced=-1;return}
  if(prev!==a.i)repeatedAnnounced=-1;
  streak=prev===a.i?streak+1:1;prev=a.i;if(streak!==2)return;
- const n=names[a.i];if(found.has(n)){msg.textContent='Уже засчитана.';if(repeatedAnnounced!==a.i){say('Уже засчитана.');repeatedAnnounced=a.i}return}
+ const n=names[a.i];if(found.has(n)){msg.textContent='Уже засчитана.';if(repeatedAnnounced!==a.i){sfx('repeat');say('Уже засчитана.');repeatedAnnounced=a.i}return}
  found.add(n);try{localStorage.setItem(key,JSON.stringify([...found]))}catch{}
- render();const line='Найдена картинка: '+n;$('last').textContent=line;msg.textContent='Новая находка!';say('Засчитано! '+n);
+ render();const line='Найдена картинка: '+n;$('last').textContent=line;msg.textContent='Новая находка!';sfx('found');say('Засчитано! '+n);
  }catch(e){stop();msg.textContent='Сканер остановился. Включи камеру снова.'}finally{f?.d.delete()}
 }
-$('start').onclick=async()=>{busy=true;buttons();try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});v.srcObject=stream;await v.play();msg.textContent='Наведи камеру на всю картинку.';timer=setInterval(scan,650)}catch(e){stop();msg.textContent='Не удалось включить камеру: '+e.message}finally{busy=false;buttons()}};
-$('stop').onclick=()=>{stop();msg.textContent='Камера выключена.'};addEventListener('pagehide',stop);
+$('start').onclick=async()=>{busy=true;buttons();try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});v.srcObject=stream;unlockAudio();sfx('start');await v.play();msg.textContent='Наведи камеру на всю картинку.';timer=setInterval(scan,650)}catch(e){stop();msg.textContent='Не удалось включить камеру: '+e.message}finally{busy=false;buttons()}};
+$('stop').onclick=()=>{stop();sfx('stop');msg.textContent='Камера выключена.'};addEventListener('pagehide',stop);
 $('reset').onclick = () => {
   if (!found.size) return;
   if (!confirm('Сбросить все находки на этом устройстве?')) return;
