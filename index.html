@@ -184,14 +184,16 @@ async function load() {
 }
 
 function stop(){clearInterval(timer);stream?.getTracks().forEach(t=>t.stop());stream=null;v.srcObject=null;prev=-1;streak=0;buttons()}
+let repeatedAnnounced=-1;
 function scan(){
  if(!stream||document.hidden||v.readyState<2||!v.videoWidth)return;
  let f;try{f=features(v,v.videoWidth,v.videoHeight);
  const candidates=refs.map((r,i)=>({i,c:candidateMatches(r,f)})).filter(x=>x.c).sort((p,q)=>q.c.n-p.c.n).slice(0,8);
  const [a,b]=candidates.map(x=>({i:x.i,n:score(refs[x.i],x.c)})).sort((p,q)=>q.n-p.n);
- if(!a||!a.n||a.n<1.25*(b?.n||0)){prev=-1;streak=0;return}
+ if(!a||!a.n||a.n<1.25*(b?.n||0)){prev=-1;streak=0;repeatedAnnounced=-1;return}
+ if(prev!==a.i)repeatedAnnounced=-1;
  streak=prev===a.i?streak+1:1;prev=a.i;if(streak!==2)return;
- const n=names[a.i];if(found.has(n)){msg.textContent='Уже засчитана.';return}
+ const n=names[a.i];if(found.has(n)){msg.textContent='Уже засчитана.';if(repeatedAnnounced!==a.i){say('Уже засчитана.');repeatedAnnounced=a.i}return}
  found.add(n);try{localStorage.setItem(key,JSON.stringify([...found]))}catch{}
  render();const line='Найдена картинка: '+n;$('last').textContent=line;msg.textContent='Новая находка!';say('Засчитано! '+n);
  }catch(e){stop();msg.textContent='Сканер остановился. Включи камеру снова.'}finally{f?.d.delete()}
