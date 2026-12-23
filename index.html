@@ -24,7 +24,7 @@ h1{margin:0;font-size:clamp(23px,6vw,29px);line-height:1.1;letter-spacing:-.7px}
 .progress-wrap{position:relative;margin:23px 0 10px}.progress-track{height:12px;margin:0;overflow:hidden;border:1px solid #82713b;border-radius:2px;background:#373326;box-shadow:inset 0 2px 5px #000}
 .progress-fill{position:relative;z-index:1;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#6b9b2d,var(--green),var(--gold));box-shadow:0 0 12px #f2c94c70;transition:width .35s ease}.locked-zone{position:absolute;z-index:2;left:57.1428%;right:0;top:0;bottom:0;background:repeating-linear-gradient(135deg,#777a78,#777a78 4px,#666966 4px,#666966 8px);border-left:1px solid #aeb2ad;opacity:.9}.lock-marker{position:absolute;z-index:4;left:57.1428%;top:-8px;transform:translateX(-50%);font-family:system-ui,sans-serif;font-size:17px;line-height:1;text-shadow:0 1px 3px #000;filter:grayscale(1)}.milestone{position:absolute;z-index:3;left:28.5714%;top:-5px;width:3px;height:22px;background:var(--gold);box-shadow:0 0 0 1px #171710,0 0 9px #f2c94c}.milestone:before{content:'10';position:absolute;left:50%;bottom:23px;transform:translateX(-50%);padding:1px 5px;border:1px solid var(--gold);border-radius:2px;background:#252315;color:var(--gold);font-size:10px;font-weight:900;line-height:1.5}.milestone-reached{background:#fff!important;box-shadow:0 0 0 1px var(--gold),0 0 13px var(--gold)}.milestone-reached:before{background:var(--gold);color:#171710}
 #goal{margin:0;color:#b5c7b9;font-size:13px}
-.quests{margin-top:24px}.quests-heading{margin:0 0 11px;color:var(--gold);font-size:13px;letter-spacing:1.6px;text-transform:uppercase}.quest-card{padding:15px;border:1px solid #8a783e;border-left:4px solid var(--gold);border-radius:4px;background:linear-gradient(145deg,#292719,#171710);box-shadow:4px 5px 0 #0008;cursor:pointer;transition:transform .12s,filter .12s,box-shadow .12s}.quest-card:hover{filter:brightness(1.12)}.quest-card:active{transform:translate(2px,3px);box-shadow:1px 2px 0 #0008;filter:brightness(.9)}.quest-card:focus-visible{outline:2px solid var(--green);outline-offset:3px}.quest-card strong{display:block;color:var(--gold);font-size:15px;letter-spacing:.7px;text-transform:uppercase}.quest-card p{margin:5px 0 0;color:#e9dfbf;font:13px/1.5 system-ui,sans-serif}.quest-card-locked{margin-top:11px;border-color:#62645f;border-left-color:#777a75;background:linear-gradient(145deg,#242521,#171815);filter:saturate(.35)}.quest-card-locked strong{color:#a7aaa3}.quest-card-locked p{color:#aaa99f}.quest-lock-label{display:inline-block;margin-left:6px;padding:2px 6px;border:1px solid #777a75;border-radius:2px;color:#a7aaa3;font:800 9px/1.4 system-ui,sans-serif;letter-spacing:1px;vertical-align:2px}
+.quests{margin-top:24px}.quests-heading{margin:0 0 11px;color:var(--gold);font-size:13px;letter-spacing:1.6px;text-transform:uppercase}.quest-card{display:block;padding:15px;text-decoration:none;border:1px solid #8a783e;border-left:4px solid var(--gold);border-radius:4px;background:linear-gradient(145deg,#292719,#171710);box-shadow:4px 5px 0 #0008;cursor:pointer;transition:transform .12s,filter .12s,box-shadow .12s}.quest-card:hover{filter:brightness(1.12)}.quest-card:active{transform:translate(2px,3px);box-shadow:1px 2px 0 #0008;filter:brightness(.9)}.quest-card:focus-visible{outline:2px solid var(--green);outline-offset:3px}.quest-card strong{display:block;color:var(--gold);font-size:15px;letter-spacing:.7px;text-transform:uppercase}.quest-card p{margin:5px 0 0;color:#e9dfbf;font:13px/1.5 system-ui,sans-serif}.quest-card-locked{margin-top:11px;border-color:#62645f;border-left-color:#777a75;background:linear-gradient(145deg,#242521,#171815);filter:saturate(.35)}.quest-card-locked strong{color:#a7aaa3}.quest-card-locked p{color:#aaa99f}.quest-card-unlocked{border-color:var(--green);border-left-color:var(--green)}.quest-card-unlocked strong{color:var(--green)}.quest-lock-label{display:inline-block;margin-left:6px;padding:2px 6px;border:1px solid #777a75;border-radius:2px;color:#a7aaa3;font:800 9px/1.4 system-ui,sans-serif;letter-spacing:1px;vertical-align:2px}
 .camera-panel{margin-top:15px;padding:13px}
 .camera-head{display:flex;align-items:center;justify-content:space-between;margin:1px 2px 11px}
 .live-tag{display:inline-flex;align-items:center;gap:7px;color:#b9d1bf;font-size:11px;font-weight:800;letter-spacing:1.2px}
@@ -94,10 +94,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offs
     <strong>Простой квест: 10 находок</strong>
     <p>Найди десять картинок с СиДжеем. Время неограничено</p>
   </article>
-  <article class="quest-card quest-card-locked" aria-label="Испытание на время — заблокировано">
-    <strong>Испытание на время: 20 находок <span class="quest-lock-label">ЗАБЛОКИРОВАНО</span></strong>
-    <p>Найди особенную картинку, чтобы открыть испытание. После разблокировки попробуй найти двадцать картинок за отведённое время!</p>
-  </article>
+  <a class="quest-card quest-card-locked" id="time-trial-card" href="./time-trial.html" aria-label="Испытание на время — заблокировано" aria-disabled="true">
+    <strong>Испытание на время: 20 находок <span class="quest-lock-label" id="time-trial-lock">ЗАБЛОКИРОВАНО</span></strong>
+    <p id="time-trial-description">Найди особенную картинку «Диареевич наливает пиво», чтобы открыть испытание.</p>
+  </a>
 </section>
 <script>
 const names=`Сонный СиДжей за лекцией
@@ -136,9 +136,11 @@ const names=`Сонный СиДжей за лекцией
 СиДжей слушает Майкла Джексона
 СиДжей среди огня`.split('\n');
 const $=id=>document.getElementById(id),v=$('video'),msg=$('msg'),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d'),found=new Set(),key='cj-progress-35';
-let C,orb,bf,refs=[],stream,timer,busy=true,prev=-1,streak=0,done=false;
+let C,orb,bf,refs=[],secretRef=null,secretStreak=0,stream,timer,busy=true,prev=-1,streak=0,done=false;
+const secretKey='cj-secret-trophy-unlocked',secretFile='Диареевич наливает пиво.jpg';
+let secretUnlocked=localStorage.getItem(secretKey)==='yes';
 try{for(const n of JSON.parse(localStorage.getItem(key)||'[]'))if(names.includes(n))found.add(n)}catch{}
-function render(){const pct=Math.round(100*found.size/names.length);$('count').textContent=`Найдено: ${found.size} из ${names.length}`;$('goal').textContent=found.size>=10?'★ ОСНОВНОЙ КВЕСТ ПРОЙДЕН! Дополнительные задания продолжаются до 35.':'Контрольная точка: 10 находок — основной квест.';$('progress-fill').style.width=pct+'%';$('progress-label').textContent=pct+'%';$('progress-track').setAttribute('aria-valuenow',found.size);$('milestone').classList.toggle('milestone-reached',found.size>=10)}
+function render(){const pct=Math.round(100*found.size/names.length);$('count').textContent=`Найдено: ${found.size} из ${names.length}`;$('goal').textContent=found.size>=10?'★ ОСНОВНОЙ КВЕСТ ПРОЙДЕН! Дополнительные задания продолжаются до 35.':'Контрольная точка: 10 находок — основной квест.';$('progress-fill').style.width=pct+'%';$('progress-label').textContent=pct+'%';$('progress-track').setAttribute('aria-valuenow',found.size);$('milestone').classList.toggle('milestone-reached',found.size>=10);const card=$('time-trial-card');card.classList.toggle('quest-card-unlocked',secretUnlocked);card.classList.toggle('quest-card-locked',!secretUnlocked);card.setAttribute('aria-disabled',String(!secretUnlocked));$('time-trial-lock').textContent=secretUnlocked?'РАЗБЛОКИРОВАНО':'ЗАБЛОКИРОВАНО';$('time-trial-description').textContent=secretUnlocked?'Режим открыт! Перейди к испытанию и приготовься найти двадцать картинок.':'Найди особенную картинку «Диареевич наливает пиво», чтобы открыть испытание.'}
 function buttons(){$('start').disabled=busy||!!stream||refs.length!==names.length;$('stop').disabled=busy||!stream}
 function say(s){try{if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s.replace(/СиДжей/g,'Си-Джей'));u.lang='ru-RU';u.rate=1;u.pitch=1;const voices=speechSynthesis.getVoices();const voice=voices.find(x=>/^ru(?:-|$)/i.test(x.lang));if(voice)u.voice=voice;speechSynthesis.speak(u)}catch{}}
 let soundsOn=localStorage.getItem('cj-sounds')!=='off',audioCtx=null;
@@ -150,6 +152,7 @@ $('voice').onclick=()=>say('Голос квеста работает.');
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const kind={start:'startButton',stop:'stopButton',voice:'voiceButton',reset:'resetButton',sfx:'toggleButton'}[b.id]||'toggleButton';if(b.id==='sfx'&&!soundsOn)return;sfx(kind)});
 document.addEventListener('click',e=>{const a=e.target.closest('a.help-link');if(!a)return;if(!soundsOn)return;e.preventDefault();sfx('toggleButton');setTimeout(()=>{location.href=a.href},150)});
 updateSoundButton();render();
+$('time-trial-card').addEventListener('click',e=>{if(!secretUnlocked){e.preventDefault();msg.textContent='Режим закрыт. Найди секретную трофейную картинку!';}});
 function features(img,w,h){
  const s=Math.min(1,720/Math.max(w,h));canvas.width=Math.round(w*s);canvas.height=Math.round(h*s);ctx.drawImage(img,0,0,canvas.width,canvas.height);
  const i=C.imread(canvas),g=new C.Mat(),m=new C.Mat(),k=new C.KeyPointVector(),d=new C.Mat();
@@ -195,7 +198,8 @@ async function load() {
       percent.textContent = Math.floor(100 * refs.length / names.length) + '%';
       await new Promise(resolve => setTimeout(resolve, 0));
     }
-    msg.textContent = 'Квест готов. Включай камеру!';
+    try{const trophy=new Image();trophy.src='./'+encodeURIComponent(secretFile);await trophy.decode();secretRef=features(trophy,trophy.naturalWidth,trophy.naturalHeight);}catch(e){console.warn('Секретная картинка не загружена:',e);}
+    msg.textContent = secretUnlocked?'Квест готов. Секретный режим уже открыт!':'Квест готов. Включай камеру!';
   } catch (e) {
     refs.forEach(r => r.d.delete());
     refs = [];
@@ -211,6 +215,7 @@ let repeatedAnnounced=-1;
 function scan(){
  if(!stream||document.hidden||v.readyState<2||!v.videoWidth)return;
  let f;try{f=features(v,v.videoWidth,v.videoHeight);
+ if(secretRef&&!secretUnlocked){const trophyScore=score(secretRef,candidateMatches(secretRef,f));secretStreak=trophyScore?secretStreak+1:0;if(secretStreak>=2){secretUnlocked=true;try{localStorage.setItem(secretKey,'yes')}catch{};render();msg.textContent='Трофейная картинка найдена! Открыт новый режим.';$('last').textContent='★ Секретный трофей получен: Диареевич наливает пиво';sfx('found');say('Трофейная картинка найдена. Открыт новый режим.');secretStreak=0;return;}}
  const candidates=refs.map((r,i)=>({i,c:candidateMatches(r,f)})).filter(x=>x.c).sort((p,q)=>q.c.n-p.c.n).slice(0,8);
  const [a,b]=candidates.map(x=>({i:x.i,n:score(refs[x.i],x.c)})).sort((p,q)=>q.n-p.n);
  if(!a||!a.n||a.n<1.25*(b?.n||0)){prev=-1;streak=0;repeatedAnnounced=-1;return}
