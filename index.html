@@ -225,7 +225,7 @@ let repeatedAnnounced=-1;
 function scan(){
  if(!stream||document.hidden||v.readyState<2||!v.videoWidth)return;
  let f;try{f=features(v,v.videoWidth,v.videoHeight);
- if(secretRef&&!secretUnlocked){const trophyScore=score(secretRef,candidateMatches(secretRef,f));secretStreak=trophyScore?secretStreak+1:0;if(secretStreak>=2){secretUnlocked=true;try{localStorage.setItem(secretKey,'yes')}catch{};render();msg.textContent='Трофейная картинка найдена! Открыт новый режим.';$('last').textContent='★ Секретный трофей получен: Диареевич наливает пиво';sfx('found');say('Трофейная картинка найдена. Открыт новый режим.');secretStreak=0;return;}}
+ if(secretRef&&!secretUnlocked){const trophyScore=score(secretRef,candidateMatches(secretRef,f));secretStreak=trophyScore?secretStreak+1:0;if(secretStreak>=2){secretUnlocked=true;try{localStorage.setItem(secretKey,'yes')}catch{};render();msg.textContent='Трофейная картинка найдена! Диареевич наливает пиво. Открыт новый режим.';$('last').textContent='★ Секретный трофей получен: Диареевич наливает пиво';sfx('found');say('Трофейная картинка найдена! Диареевич наливает пиво. Открыт новый режим.');secretStreak=0;return;}}
  const candidates=refs.map((r,i)=>({i,c:candidateMatches(r,f)})).filter(x=>x.c).sort((p,q)=>q.c.n-p.c.n).slice(0,8);
  const [a,b]=candidates.map(x=>({i:x.i,n:score(refs[x.i],x.c)})).sort((p,q)=>q.n-p.n);
  if(!a||!a.n||a.n<1.25*(b?.n||0)){prev=-1;streak=0;repeatedAnnounced=-1;return}
