@@ -13,6 +13,12 @@ h1{margin:0;color:var(--gold);font-size:clamp(25px,7vw,34px);line-height:1.05;le
 .panel{padding:18px;border:1px solid var(--line);border-radius:4px;background:linear-gradient(145deg,#292719,#171710);box-shadow:4px 5px 0 #0008}
 .section-label{margin:0 0 12px;color:var(--gold);font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
 .empty{padding:22px 14px;border:1px dashed #75643a;border-radius:3px;background:#17170f;text-align:center}
+.achievement-card{display:block;margin-top:12px;padding:15px;border:1px solid #8a783e;border-left:4px solid var(--gold);border-radius:4px;background:linear-gradient(145deg,#292719,#171710);box-shadow:4px 5px 0 #0008}
+.achievement-card strong{display:block;color:var(--gold);font-size:15px;letter-spacing:.7px;text-transform:uppercase}
+.achievement-locked{border-color:#62645f;border-left-color:#777a75;background:linear-gradient(145deg,#242521,#171815);filter:saturate(.35)}
+.achievement-locked strong{color:#a7aaa3}
+.achievement-unlocked{border-color:var(--gold);border-left-color:var(--gold);box-shadow:0 0 12px #f2c94c55,4px 5px 0 #0008}
+.achievement-unlocked strong{color:var(--gold)}
 .empty-icon{font-size:34px;color:var(--gold);line-height:1.2}.empty strong{display:block;margin:10px 0 5px;color:var(--gold);font-size:17px;text-transform:uppercase}.empty p{margin:0;color:#d4cbb0;font:13px/1.6 system-ui,sans-serif}
 .back{display:flex;align-items:center;justify-content:center;min-height:49px;margin-top:16px;padding:11px 13px;border:1px solid #8a783e;border-radius:3px;background:var(--gold);color:#171710;font:inherit;font-size:14px;font-weight:850;text-align:center;text-decoration:none;text-transform:uppercase;box-shadow:3px 3px 0 #000}.back:active{transform:scale(.98)}.back:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 </style>
@@ -21,12 +27,17 @@ h1{margin:0;color:var(--gold);font-size:clamp(25px,7vw,34px);line-height:1.05;le
 <header><div class="brand-mark" aria-hidden="true">★</div><div><h1>Достижения</h1><p class="subtitle">ГДЕ СИ-ДЖЕЙ? · СПИСОК НАГРАД</p></div></header>
 <main class="panel">
   <h2 class="section-label">Твои достижения</h2>
-  <div class="empty">
-    <div class="empty-icon" aria-hidden="true">🏆</div>
-    <strong>Система достижений готовится</strong>
-    <p>Совсем скоро здесь появятся награды за находки, испытания и особые игровые события. Следи за обновлениями!</p>
-  </div>
+  <article class="achievement-card achievement-locked" id="curious-achievement" aria-label="Любопытной варваре — закрыто">
+    <strong>Любопытной варваре...</strong>
+  </article>
 </main>
+<script>
+const curiousAchievement=document.getElementById('curious-achievement');
+const curiousUnlocked=localStorage.getItem('cj-master-prank-claimed')==='yes';
+curiousAchievement.classList.toggle('achievement-unlocked',curiousUnlocked);
+curiousAchievement.classList.toggle('achievement-locked',!curiousUnlocked);
+curiousAchievement.setAttribute('aria-label',curiousUnlocked?'Любопытной варваре — открыто':'Любопытной варваре — закрыто');
+</script>
 <a class="back" href="./">← Назад к квесту</a>
 </body>
 </html>
