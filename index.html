@@ -342,12 +342,9 @@ $('reset').onclick = () => {
   if (refs.length === names.length) {
     msg.textContent = 'Прогресс сброшен. Включай камеру!';
   }
-};let poll,timeout,cvPromiseSeen=false;
-function finish(error){if(done)return;done=true;clearInterval(poll);clearTimeout(timeout);if(error){msg.textContent=error;$('scanner-status').classList.remove('loading');}else load()}
-function init(lib){if(done||!lib)return;if(typeof lib.Mat!=='function')return;try{if(!lib.ORB||!lib.BFMatcher)throw new Error('В сборке OpenCV отсутствуют нужные модули.');orb=lib.ORB.create?lib.ORB.create(1200):new lib.ORB(1200);bf=lib.BFMatcher.create?lib.BFMatcher.create(lib.NORM_HAMMING,false):new lib.BFMatcher(lib.NORM_HAMMING,false);C=lib;finish()}catch(e){finish('Ошибка OpenCV: '+e.message)}}
-function check(){if(done)return;const c=window.cv;if(typeof c?.Mat==='function'){init(c);return}if(c&&typeof c.then==='function'&&!cvPromiseSeen){cvPromiseSeen=true;c.then(init,e=>finish('Ошибка OpenCV: '+(e?.message||e)))}}
-window.Module=window.Module||{};
-window.Module.onRuntimeInitialized=()=>{setTimeout(check,0)};
-window.Module.onAbort=()=>finish('OpenCV остановился.');
-poll=setInterval(check,250);timeout=setTimeout(()=>finish('OpenCV не запустился за 60 секунд. Проверь интернет и обнови страницу.'),60000);
-</script><script async src="https://docs.opencv.org/4.10.0/opencv.js" onload="check()" onerror="finish('Не удалось загрузить OpenCV.')"></script></body></html>
+};let poll,timeout;
+function finish(error){if(done)return;done=true;clearInterval(poll);clearTimeout(timeout);if(error)msg.textContent=error;else load()}
+function init(lib){if(done||typeof lib?.Mat!=='function')return;try{orb=lib.ORB.create?lib.ORB.create(1200):new lib.ORB(1200);bf=lib.BFMatcher.create?lib.BFMatcher.create(lib.NORM_HAMMING,false):new lib.BFMatcher(lib.NORM_HAMMING,false);C=lib;finish()}catch(e){finish('Ошибка OpenCV: '+e.message)}}
+function check(){const c=window.cv;if(typeof c?.Mat==='function')init(c);else if(typeof c?.then==='function')c.then(init,e=>finish('Ошибка OpenCV: '+e))}
+window.Module={onRuntimeInitialized(){setTimeout(check,0)},onAbort(){finish('OpenCV остановился.')}};
+poll=setInterval(()=>init(window.cv),250);timeout=setTimeout(()=>finish('OpenCV не запустился. Обнови страницу.'),30000);</script><script async src="https://docs.opencv.org/4.10.0/opencv.js" onload="check()" onerror="finish('Не удалось загрузить OpenCV.')"></script></body></html>
