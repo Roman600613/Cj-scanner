@@ -24,11 +24,11 @@ h1{margin:0;color:var(--gold);font-size:clamp(25px,7vw,34px);line-height:1.05;le
 </style>
 </head>
 <body>
-<header><div class="brand-mark" aria-hidden="true">★</div><div><h1>Достижения</h1><p class="subtitle">ГДЕ СИ-ДЖЕЙ? · СПИСОК НАГРАД</p></div></header>
+<header><div class="brand-mark" aria-hidden="true">★</div><div><h1>Достижения</h1><p class="subtitle">ГДЕ СИДЖЕЙ? · СПИСОК НАГРАД</p></div></header>
 <main class="panel">
   <h2 class="section-label">Обычные достижения</h2>
   <article class="achievement-card achievement-locked" id="curious-achievement" aria-label="Любопытной варваре — закрыто">
-    <strong>Любопытной варваре...</strong>
+    <strong>Любопытной варваре...</strong><p hidden>Нажмите на квадрат с прицелом на главной странице квеста 15 раз</p>
   </article>
   <article class="achievement-card achievement-locked" id="persistent-achievement">
     <strong>Настойчивый</strong><p hidden>Нажмите на квадрат с прицелом на главной странице квеста ещё 50 раз</p>
@@ -60,7 +60,7 @@ function syncAchievements(){
   const curious=localStorage.getItem('cj-master-prank-claimed')==='yes';
   const clicks=Math.max(0,Number.parseInt(localStorage.getItem('cj-secret-extra-clicks')||'0',10)||0);
   const cheater=localStorage.getItem('cj-cheater-before-master')==='yes';
-  setAchievement('curious-achievement',curious,'Любопытной варваре...','', 'Любопытной варваре...');
+  setAchievement('curious-achievement',curious,'Любопытной варваре...','Нажмите на квадрат с прицелом на главной странице квеста 15 раз', 'Любопытной варваре...');
   setAchievement('persistent-achievement',clicks>=50,'Настойчивый','Нажмите на квадрат с прицелом на главной странице квеста ещё 50 раз');
   setAchievement('stubborn-achievement',clicks>=200,'Особенно настырный','Нажмите на квадрат с прицелом на главной странице квеста ещё 200 раз');
   setAchievement('insane-achievement',clicks>=1000,'Совсем ненормальный','Нажмите на квадрат с прицелом на главной странице квеста ещё 1000 раз','???');
