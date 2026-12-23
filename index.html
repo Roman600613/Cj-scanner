@@ -121,7 +121,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offs
   </article>
   <a class="quest-card quest-card-locked" id="time-trial-card" href="./time-trial.html" aria-label="Испытание на время — заблокировано" aria-disabled="true">
     <strong>Испытание на время: 20 находок</strong>
-    <p id="time-trial-description">Найди особенную картинку, чтобы открыть испытание. После разблокировки попробуй найти двадцать картинок за отведённое время!</p>
+    <p id="time-trial-description">Найди особенную картинку, чтобы открыть испытание.</p>
   </a>
   <div class="dev-codes" aria-label="Служебное управление режимом">
     <h3>Чит-коды</h3>
@@ -182,7 +182,7 @@ const secretKey='cj-secret-trophy-unlocked',secretFile='Диареевич на�
 let prankClaimed=localStorage.getItem(prankClaimKey)==='yes';
 let secretUnlocked=localStorage.getItem(secretKey)==='yes';
 try{for(const n of JSON.parse(localStorage.getItem(key)||'[]'))if(names.includes(n))found.add(n)}catch{}
-function render(){const pct=Math.round(100*found.size/names.length);$('count').textContent=`Найдено: ${found.size} из ${names.length}`;$('goal').textContent=found.size>=10?'★ ОСНОВНОЙ КВЕСТ ПРОЙДЕН! Дополнительные задания продолжаются до 35.':'Контрольная точка: 10 находок — основной квест.';$('progress-fill').style.width=pct+'%';$('progress-label').textContent=pct+'%';$('progress-track').setAttribute('aria-valuenow',found.size);$('milestone').classList.toggle('milestone-reached',found.size>=10);const card=$('time-trial-card');card.classList.toggle('quest-card-unlocked',secretUnlocked);card.classList.toggle('quest-card-locked',!secretUnlocked);card.setAttribute('aria-disabled',String(!secretUnlocked));card.setAttribute('aria-label',secretUnlocked?'Испытание на время: 20 находок — разблокировано':'Испытание на время: 20 находок — заблокировано');$('time-trial-description').textContent=secretUnlocked?'Режим открыт! Перейди к испытанию и приготовься найти двадцать картинок.':'Найди особенную картинку, чтобы открыть испытание. После разблокировки попробуй найти двадцать картинок за отведённое время!'}
+function render(){const pct=Math.round(100*found.size/names.length);$('count').textContent=`Найдено: ${found.size} из ${names.length}`;$('goal').textContent=found.size>=10?'★ ОСНОВНОЙ КВЕСТ ПРОЙДЕН! Дополнительные задания продолжаются до 35.':'Контрольная точка: 10 находок — основной квест.';$('progress-fill').style.width=pct+'%';$('progress-label').textContent=pct+'%';$('progress-track').setAttribute('aria-valuenow',found.size);$('milestone').classList.toggle('milestone-reached',found.size>=10);const card=$('time-trial-card');card.classList.toggle('quest-card-unlocked',secretUnlocked);card.classList.toggle('quest-card-locked',!secretUnlocked);card.setAttribute('aria-disabled',String(!secretUnlocked));card.setAttribute('aria-label',secretUnlocked?'Испытание на время: 20 находок — разблокировано':'Испытание на время: 20 находок — заблокировано');$('time-trial-description').textContent=secretUnlocked?'Режим открыт! Перейди к испытанию и приготовься найти двадцать картинок.':'Найди особенную картинку, чтобы открыть испытание.'}
 function buttons(){$('start').disabled=busy||!!stream||refs.length!==names.length;$('stop').disabled=busy||!stream}
 let voiceOn=localStorage.getItem('cj-voice')!=='off';
 function updateVoiceButton(){$('voice').textContent=voiceOn?'♫ Голос: Вкл':'♫ Голос: Выкл';$('voice').classList.toggle('off',!voiceOn);$('voice').setAttribute('aria-pressed',String(voiceOn))}
