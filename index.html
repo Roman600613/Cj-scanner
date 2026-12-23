@@ -57,6 +57,19 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offs
 .quest-dot-3{animation:quest-dot-three 1.2s step-end infinite}
 @keyframes quest-dot-two{0%{opacity:0}33.33%,100%{opacity:1}}
 @keyframes quest-dot-three{0%{opacity:0}66.67%,100%{opacity:1}}
+
+.secret-modal{position:fixed;z-index:1000;inset:0;display:none;place-items:center;padding:20px;background:#000b;backdrop-filter:blur(4px)}
+.secret-modal.open{display:grid;animation:modal-fade .18s ease-out}
+.secret-dialog{position:relative;width:min(100%,420px);padding:24px 20px 20px;border:2px solid var(--gold);border-left:5px solid var(--gold);border-radius:4px;background:linear-gradient(145deg,#302c1c,#171710);box-shadow:0 0 0 3px #0008,0 18px 55px #000c;text-align:center;animation:modal-pop .22s ease-out}
+.secret-dialog:before{content:"";position:absolute;inset:6px;border:1px solid #766334;pointer-events:none}
+.secret-dialog h2{position:relative;margin:0 0 10px;color:var(--gold);font-size:clamp(20px,5vw,25px);line-height:1.2;text-transform:uppercase;text-shadow:2px 2px #000}
+.secret-dialog p{position:relative;margin:0 0 16px;color:#eee4c6;font:14px/1.55 system-ui,sans-serif}
+.secret-code{position:relative;margin:0 auto 18px;padding:12px 10px;border:1px dashed var(--gold);border-radius:3px;background:#0b0c08;color:var(--green);font:900 19px/1.3 ui-monospace,monospace;letter-spacing:1px;user-select:all}
+.secret-dialog button{position:relative;min-width:150px;background:var(--gold);border-color:#ffe27a;color:#171710}
+@keyframes modal-fade{from{opacity:0}to{opacity:1}}
+@keyframes modal-pop{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.secret-modal.open,.secret-dialog{animation:none}}
+
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 @media(max-width:380px){body{padding:18px 12px 30px}.panel{padding:13px}.actions{gap:7px}button{font-size:13px;padding:10px 8px}}
 </style>
@@ -110,6 +123,14 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offs
     <p class="code-feedback" id="dev-code-feedback" role="status" aria-live="polite"></p>
   </div>
 </section>
+<div class="secret-modal" id="secret-modal" aria-hidden="true">
+  <section class="secret-dialog" role="dialog" aria-modal="true" aria-labelledby="secret-modal-title" aria-describedby="secret-modal-description">
+    <h2 id="secret-modal-title">Поздравляем!</h2>
+    <p id="secret-modal-description">Ты нашёл скрытую комбинацию. Лови чит-код для открытия всех остальных чит-кодов!</p>
+    <div class="secret-code" id="master-cheat-code">allcodes1402</div>
+    <button type="button" id="secret-modal-close">Забрать награду</button>
+  </section>
+</div>
 <script>
 const names=`Сонный СиДжей за лекцией
 СиДжей за компьютером
@@ -165,8 +186,23 @@ $('voice').onclick=()=>{voiceOn=!voiceOn;try{localStorage.setItem('cj-voice',voi
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const kind={start:'startButton',stop:'stopButton',voice:'voiceButton',reset:'resetButton',sfx:'toggleButton'}[b.id]||'toggleButton';if(b.id==='sfx'&&!soundsOn)return;sfx(kind)});
 document.addEventListener('click',e=>{const a=e.target.closest('a.help-link');if(!a)return;if(!soundsOn)return;e.preventDefault();sfx('toggleButton');setTimeout(()=>{location.href=a.href},150)});
 updateSoundButton();updateVoiceButton();render();
-$('brand-secret-button').addEventListener('click',()=>{const button=$('brand-secret-button');button.title='Секретная функция пока не раскрыта';button.setAttribute('aria-label','Секретная функция пока не раскрыта');button.animate([{transform:'scale(1)'},{transform:'scale(.88)'},{transform:'scale(1)'}],{duration:220});$('last').textContent='⌖ Здесь скрывается нечто интересное. Что именно — решим вместе!';});
-$('dev-code-form').addEventListener('submit',e=>{e.preventDefault();const field=$('dev-code'),feedback=$('dev-code-feedback'),code=field.value.trim();feedback.classList.remove('error');if(code==='closetrophy1'){secretUnlocked=false;secretStreak=0;try{localStorage.removeItem(secretKey)}catch{};render();feedback.textContent='Трофей №1 закрыт. Достижение и испытание на время сброшены.';msg.textContent='Трофей «Диареевич наливает пиво» закрыт.';$('last').textContent='';field.value='';}else if(code==='opentrophy1'){secretUnlocked=true;try{localStorage.setItem(secretKey,'yes')}catch{};render();feedback.textContent='Трофей №1 открыт. Испытание на время разблокировано!';msg.textContent='Открыт новый режим!';field.value='';}else if(code==='block1402'){secretUnlocked=false;secretStreak=0;try{localStorage.removeItem(secretKey)}catch{};render();feedback.textContent='Испытание на время снова заблокировано.';msg.textContent='Доступ к испытанию закрыт.';field.value='';}else if(code==='unblock1402'){secretUnlocked=true;try{localStorage.setItem(secretKey,'yes')}catch{};render();feedback.textContent='Испытание на время разблокировано!';msg.textContent='Открыт новый режим!';field.value='';}else{feedback.textContent='Неверный код. Попробуй ещё раз.';feedback.classList.add('error');field.select();}});
+
+let secretClickCount=0,secretClickTimer=null;
+function closeSecretModal(){const modal=$('secret-modal');modal.classList.remove('open');modal.setAttribute('aria-hidden','true');$('brand-secret-button').focus()}
+function openSecretModal(){const modal=$('secret-modal');modal.classList.add('open');modal.setAttribute('aria-hidden','false');$('secret-modal-close').focus();$('last').textContent='★ Секретная комбинация найдена!';sfx('found')}
+$('brand-secret-button').addEventListener('click',()=>{
+  const button=$('brand-secret-button');
+  button.animate([{transform:'scale(1)'},{transform:'scale(.88)'},{transform:'scale(1)'}],{duration:220});
+  secretClickCount++;
+  clearTimeout(secretClickTimer);
+  if(secretClickCount>=15){secretClickCount=0;openSecretModal();return}
+  secretClickTimer=setTimeout(()=>{secretClickCount=0},3000);
+});
+$('secret-modal-close').addEventListener('click',closeSecretModal);
+$('secret-modal').addEventListener('click',e=>{if(e.target===$('secret-modal'))closeSecretModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('secret-modal').classList.contains('open'))closeSecretModal()});
+
+$('dev-code-form').addEventListener('submit',e=>{e.preventDefault();const field=$('dev-code'),feedback=$('dev-code-feedback'),code=field.value.trim();feedback.classList.remove('error');if(code==='closetrophy1'){secretUnlocked=false;secretStreak=0;try{localStorage.removeItem(secretKey)}catch{};render();feedback.textContent='Трофей №1 закрыт. Достижение и испытание на время сброшены.';msg.textContent='Трофей «Диареевич наливает пиво» закрыт.';$('last').textContent='';field.value='';}else if(code==='opentrophy1'){secretUnlocked=true;try{localStorage.setItem(secretKey,'yes')}catch{};render();feedback.textContent='Трофей №1 открыт. Испытание на время разблокировано!';msg.textContent='Открыт новый режим!';field.value='';}else if(code==='allcodes1402'){try{localStorage.setItem('cj-all-cheats-unlocked','yes')}catch{};feedback.textContent='Все чит-коды разблокированы!';msg.textContent='Доступ ко всем чит-кодам открыт.';field.value='';}else if(code==='block1402'){secretUnlocked=false;secretStreak=0;try{localStorage.removeItem(secretKey)}catch{};render();feedback.textContent='Испытание на время снова заблокировано.';msg.textContent='Доступ к испытанию закрыт.';field.value='';}else if(code==='unblock1402'){secretUnlocked=true;try{localStorage.setItem(secretKey,'yes')}catch{};render();feedback.textContent='Испытание на время разблокировано!';msg.textContent='Открыт новый режим!';field.value='';}else{feedback.textContent='Неверный код. Попробуй ещё раз.';feedback.classList.add('error');field.select();}});
 $('time-trial-card').addEventListener('click',e=>{if(!secretUnlocked){e.preventDefault();msg.textContent='Режим закрыт. Найди секретную трофейную картинку!';}});
 function features(img,w,h){
  const s=Math.min(1,720/Math.max(w,h));canvas.width=Math.round(w*s);canvas.height=Math.round(h*s);ctx.drawImage(img,0,0,canvas.width,canvas.height);
