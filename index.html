@@ -135,7 +135,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offs
 <div class="secret-modal" id="secret-modal" aria-hidden="true">
   <section class="secret-dialog" role="dialog" aria-modal="false" aria-labelledby="secret-modal-title" aria-describedby="secret-modal-description">
     <h2 id="secret-modal-title">Поздравляем!</h2>
-    <p id="secret-modal-description">Ты нашёл скрытую комбинацию. Лови чит-код для открытия всех остальных чит-кодов!</p>
+    <p id="secret-modal-description">Ты нашёл секрет. Лови чит-код для открытия всех остальных чит-кодов!</p>
     <div class="secret-code" id="master-cheat-code">allcodes1402</div>
     <button type="button" id="secret-modal-close">Забрать награду</button>
   </section>
@@ -218,15 +218,15 @@ const toastObserver=new MutationObserver(records=>{
   const changedMsg=records.some(r=>r.target===msg||msg.contains(r.target));
   const changedLast=records.some(r=>r.target===$('last')||$('last').contains(r.target));
   if(msg.querySelector('.quest-loading'))return;
-  if(changedMsg){const value=msg.textContent.trim();if(value)showToast(value,'Сообщение сканера');}
-  if(changedLast){const value=$('last').textContent.trim();if(value)showToast(value,'Результат сканирования');}
+  if(changedMsg){const value=msg.textContent.trim();if(value)showToast(value,'Уведомление');}
+  if(changedLast){const value=$('last').textContent.trim();if(value)showToast(value,'Уведомление');}
 });
 toastObserver.observe(msg,{childList:true,characterData:true,subtree:true});
 toastObserver.observe($('last'),{childList:true,characterData:true,subtree:true});
 
 let secretClickCount=0,secretClickTimer=null;
 function closeSecretModal(){const modal=$('secret-modal');modal.classList.remove('open');modal.setAttribute('aria-hidden','true');$('brand-secret-button').focus()}
-function openSecretModal(){const modal=$('secret-modal');modal.classList.add('open');modal.setAttribute('aria-hidden','false');$('secret-modal-close').focus();$('last').textContent='★ Секретная комбинация найдена!';}
+function openSecretModal(){const modal=$('secret-modal');modal.classList.add('open');modal.setAttribute('aria-hidden','false');$('secret-modal-close').focus();$('last').textContent='★ Секрет найден!';}
 $('brand-secret-button').addEventListener('click',()=>{
   if(prankClaimed)return;
   secretClickCount++;
