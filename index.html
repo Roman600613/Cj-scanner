@@ -37,7 +37,7 @@ h1{margin:0;font-size:clamp(23px,6vw,29px);line-height:1.1;letter-spacing:-.7px}
 video{display:block;width:100%;max-height:54vh;min-height:190px;object-fit:cover}
 .scan-line{position:absolute;z-index:2;top:50%;left:8%;right:8%;height:1px;background:#8cff6570;box-shadow:0 0 12px #8cff65;pointer-events:none}
 .status-panel,#last{display:none}
-.status-panel.loading{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;gap:8px;margin-top:12px;padding:12px 13px;border:1px solid #6f633b;border-radius:4px;background:linear-gradient(145deg,#252719,#11150f);box-shadow:inset 0 1px 0 #ffffff0b}
+#scanner-status.status-panel.loading{display:grid!important;grid-template-columns:30px minmax(0,1fr);align-items:center;gap:8px;margin-top:12px;padding:12px 13px;border:1px solid #6f633b;border-radius:4px;background:linear-gradient(145deg,#252719,#11150f);box-shadow:inset 0 1px 0 #ffffff0b}
 .status-icon{display:grid;place-items:center;width:27px;height:27px;border:1px solid #8a783e;border-radius:50%;background:#34301d;color:var(--gold);font-size:17px;line-height:1;box-shadow:0 0 10px #f2c94c22}
 #msg{margin:0;color:#e5e8d4;font-size:13px;line-height:1.35}
 .loading-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;grid-column:2;color:#b8c5a5;font:11px/1.2 system-ui,sans-serif}
@@ -101,7 +101,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offs
 <section class="panel camera-panel" aria-label="Сканер">
   <div class="camera-head"><span class="section-label">Камера сканера</span><span class="live-tag"><span class="live-dot"></span> SCANNER</span></div>
   <div class="camera-frame"><video id="video" autoplay muted playsinline></video><div class="scan-line" aria-hidden="true"></div></div>
-  <div class="status-panel" id="scanner-status"><span class="status-icon" aria-hidden="true">⚡</span><p id="msg" role="status">Загружается распознавание…</p><div class="loading-meta"><span>ПОДГОТОВКА КВЕСТА</span><span id="load-percent">0%</span></div><div class="loading-track" role="progressbar" aria-label="Загрузка изображений квеста" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="load-track"><div class="loading-fill" id="load-fill"></div></div></div>
+  <div class="status-panel loading" id="scanner-status"><span class="status-icon" aria-hidden="true">⚡</span><p id="msg" role="status">Загружается распознавание…</p><div class="loading-meta"><span>ПОДГОТОВКА КВЕСТА</span><span id="load-percent">0%</span></div><div class="loading-track" role="progressbar" aria-label="Загрузка изображений квеста" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="load-track"><div class="loading-fill" id="load-fill"></div></div></div>
   <h2 id="last" role="status"></h2>
 </section>
 <div class="toast-host" id="toast-host" aria-live="polite" aria-atomic="false"></div>
