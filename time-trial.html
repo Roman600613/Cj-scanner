@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Испытание на время — Где СиДжей?</title>
+<style>
+:root{color-scheme:dark;--gold:#f2c94c;--green:#a6d64f;--panel:#242217;--line:#66552d;--text:#fff4d6;--muted:#c0b99e}
+*{box-sizing:border-box}
+body{max-width:560px;min-height:100vh;margin:0 auto;padding:24px 16px 40px;background:linear-gradient(155deg,#252315 0%,#11120e 48%,#080907 100%);color:var(--text);font:16px/1.5 Impact,'Arial Narrow',system-ui,sans-serif;letter-spacing:.15px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 24px}
+.back{padding:9px 12px;border:1px solid var(--gold);border-radius:3px;background:#282719;color:var(--gold);text-decoration:none;font-size:13px;text-transform:uppercase;box-shadow:2px 2px 0 #000}
+.eyebrow{display:block;color:var(--gold);font-size:10px;font-weight:900;letter-spacing:2px}
+h1{margin:4px 0 0;font-size:clamp(24px,6vw,32px);line-height:1.1;text-transform:uppercase}
+.panel{padding:18px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:4px;background:linear-gradient(145deg,#29271b,#171710);box-shadow:5px 6px 0 #0008}
+.status{display:inline-block;margin-bottom:12px;padding:4px 8px;border:1px solid #777a75;border-radius:2px;color:#a7aaa3;font:900 10px/1.4 system-ui,sans-serif;letter-spacing:1.3px}
+.status.open{border-color:var(--green);color:var(--green)}
+h2{margin:0 0 10px;color:var(--gold);font-size:18px;text-transform:uppercase;letter-spacing:.7px}
+p{margin:8px 0;color:#e9dfbf;font:14px/1.6 system-ui,sans-serif}
+.mission{margin-top:16px;padding:14px;border:1px solid #61552f;background:#14150f}
+.mission strong{display:block;color:var(--green);font-size:13px;letter-spacing:1px}
+.muted{color:var(--muted)}
+.actions{display:flex;gap:10px;margin-top:16px}
+button{min-height:46px;padding:10px 14px;border:1px solid #8a783e;border-radius:3px;background:var(--gold);color:#171710;font:inherit;font-size:14px;font-weight:850;text-transform:uppercase;box-shadow:3px 3px 0 #000;cursor:pointer}
+button:active{transform:scale(.98)}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+ <div><span class="eyebrow">CJ SEARCH PROJECT / SIDE MISSION</span><h1>Испытание на время</h1></div>
+ <a class="back" href="./">← Назад</a>
+</header>
+<main class="panel">
+ <div id="status" class="status">ЗАБЛОКИРОВАНО</div>
+ <h2 id="heading">Доступ закрыт</h2>
+ <p id="description">Чтобы открыть этот режим, найди сканером секретную трофейную картинку «Диареевич наливает пиво».</p>
+ <div id="locked" class="mission">
+  <strong>СЕКРЕТНАЯ МИССИЯ</strong>
+  <p>Найди особенную картинку в обычном режиме. После её распознавания этот режим откроется автоматически.</p>
+ </div>
+ <div id="unlocked" class="hidden">
+  <div class="mission">
+   <strong>НОВЫЙ РЕЖИМ ОТКРЫТ</strong>
+   <p>Твоя цель — найти <b>20 картинок</b> за ограниченное время.</p>
+   <p class="muted">Скоро здесь появится сам забег с таймером и отдельным счётчиком. Обычный прогресс останется нетронутым.</p>
+  </div>
+  <div class="actions"><button id="ready" type="button">Понятно</button></div>
+ </div>
+</main>
+<script>
+const unlocked=localStorage.getItem('cj-secret-trophy-unlocked')==='yes';
+if(unlocked){
+ document.getElementById('status').textContent='РЕЖИМ РАЗБЛОКИРОВАН';
+ document.getElementById('status').classList.add('open');
+ document.getElementById('heading').textContent='Приготовься к испытанию';
+ document.getElementById('description').textContent='Секретный трофей найден. Теперь тебе доступен новый режим.';
+ document.getElementById('locked').classList.add('hidden');
+ document.getElementById('unlocked').classList.remove('hidden');
+}else{
+ document.getElementById('ready')?.remove();
+}
+document.getElementById('ready')?.addEventListener('click',()=>{document.getElementById('description').textContent='Само испытание будет добавлено следующим этапом разработки.';});
+</script>
+</body>
+</html>
