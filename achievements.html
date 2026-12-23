@@ -33,10 +33,21 @@ h1{margin:0;color:var(--gold);font-size:clamp(25px,7vw,34px);line-height:1.05;le
 </main>
 <script>
 const curiousAchievement=document.getElementById('curious-achievement');
-const curiousUnlocked=localStorage.getItem('cj-master-prank-claimed')==='yes';
-curiousAchievement.classList.toggle('achievement-unlocked',curiousUnlocked);
-curiousAchievement.classList.toggle('achievement-locked',!curiousUnlocked);
-curiousAchievement.setAttribute('aria-label',curiousUnlocked?'Любопытной варваре — открыто':'Любопытной варваре — закрыто');
+function syncCuriousAchievement(){
+  const unlocked=localStorage.getItem('cj-master-prank-claimed')==='yes';
+  curiousAchievement.classList.toggle('achievement-unlocked',unlocked);
+  curiousAchievement.classList.toggle('achievement-locked',!unlocked);
+  curiousAchievement.setAttribute('aria-label',unlocked?'Любопытной варваре — открыто':'Любопытной варваре — закрыто');
+}
+syncCuriousAchievement();
+window.addEventListener('pageshow',syncCuriousAchievement);
+window.addEventListener('focus',syncCuriousAchievement);
+window.addEventListener('storage',event=>{
+  if(event.key==='cj-master-prank-claimed'||event.key===null)syncCuriousAchievement();
+});
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden)syncCuriousAchievement();
+});
 </script>
 <a class="back" href="./">← Назад к квесту</a>
 </body>
