@@ -408,8 +408,9 @@ function scan(){
  streak=prev===a.i?streak+1:1;prev=a.i;if(streak!==2)return;
  const n=names[a.i];if(found.has(n)){msg.textContent='Уже засчитана.';if(repeatedAnnounced!==a.i){sfx('repeat');say('Уже засчитана.');repeatedAnnounced=a.i}return}
  found.add(n);try{localStorage.setItem(key,JSON.stringify([...found]))}catch{}
+ const isFirstDiscovery=found.size===1&&!firstFindNotified;
  checkFindAchievementNotifications();
- render();const line='Найдена картинка: '+n;$('last').textContent=line;msg.textContent='Новая находка!';sfx('found');say('Засчитано! '+n);
+ render();const line='Найдена картинка: '+n;$('last').textContent=line;if(isFirstDiscovery)msg.textContent='Новая находка!';sfx('found');say('Засчитано! '+n);
  }catch(e){stop();msg.textContent='Сканер остановился. Включи камеру снова.'}finally{f?.d.delete()}
 }
 $('start').onclick=async()=>{busy=true;buttons();try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});v.srcObject=stream;unlockAudio();await v.play();msg.textContent='Наведи камеру на всю картинку.';timer=setInterval(scan,650)}catch(e){stop();msg.textContent='Не удалось включить камеру: '+e.message}finally{busy=false;buttons()}};
