@@ -27,52 +27,50 @@ h1{margin:0;color:var(--gold);font-size:clamp(25px,7vw,34px);line-height:1.05;le
 <header><div class="brand-mark" aria-hidden="true">★</div><div><h1>Достижения</h1><p class="subtitle">ГДЕ СИДЖЕЙ? · СПИСОК НАГРАД</p></div></header>
 <main class="panel">
   <h2 class="section-label">Обычные достижения</h2>
-  <article class="achievement-card achievement-locked" id="curious-achievement" aria-label="Любопытной варваре — закрыто">
-    <strong>Любопытной варваре...</strong><p hidden>Нажмите на квадрат с прицелом на главной странице квеста 15 раз подряд</p>
-  </article>
-  <article class="achievement-card achievement-locked" id="persistent-achievement">
-    <strong>Настойчивый</strong><p hidden>Нажмите на квадрат с прицелом на главной странице квеста ещё 50 раз подряд</p>
-  </article>
-  <article class="achievement-card achievement-locked" id="stubborn-achievement">
-    <strong>Особенно настырный</strong><p hidden>Нажмите на квадрат с прицелом на главной странице квеста ещё 200 раз подряд</p>
-  </article>
-  <article class="achievement-card achievement-locked" id="insane-achievement">
-    <strong>Совсем ненормальный</strong><p hidden>Нажмите на квадрат с прицелом на главной странице квеста ещё 1000 раз подряд</p>
-  </article>
+  <article class="achievement-card achievement-locked" id="first-find-achievement"><strong>Первая находка</strong><p>Найдите первую картинку</p></article>
+  <article class="achievement-card achievement-locked" id="beginning-achievement"><strong>Это только начало</strong><p>Найдите 10 картинок</p></article>
+  <article class="achievement-card achievement-locked" id="continuation-achievement"><strong>Продолжение пути</strong><p>Найдите 20 картинок</p></article>
+  <article class="achievement-card achievement-locked" id="second-level-achievement"><strong>Искренний интерес</strong><p>Разблокируйте второй уровень</p></article>
+  <article class="achievement-card achievement-locked" id="end-achievement"><strong>Конец?</strong><p>Найдите 35 картинок</p></article>
 </main>
 <main class="panel" style="margin-top:16px">
   <h2 class="section-label">Особые достижения</h2>
-  <article class="achievement-card achievement-locked" id="unstable-achievement">
-    <strong>???</strong><p>???</p>
-  </article>
+  <article class="achievement-card achievement-locked" id="curious-achievement"><strong>Любопытной варваре...</strong><p hidden>Нажмите на квадрат с прицелом на главной странице квеста 15 раз подряд</p></article>
+  <article class="achievement-card achievement-locked" id="persistent-achievement"><strong>Настойчивый</strong><p hidden>Нажмите на квадрат с прицелом на главной странице квеста ещё 50 раз подряд</p></article>
+  <article class="achievement-card achievement-locked" id="stubborn-achievement"><strong>Особенно настырный</strong><p hidden>Нажмите на квадрат с прицелом на главной странице квеста ещё 200 раз подряд</p></article>
+  <article class="achievement-card achievement-locked" id="insane-achievement"><strong>Совсем ненормальный</strong><p hidden>Нажмите на квадрат с прицелом на главной странице квеста ещё 1000 раз подряд</p></article>
 </main>
 <main class="panel" style="margin-top:16px">
   <h2 class="section-label">Секретные достижения</h2>
-  <article class="achievement-card achievement-locked" id="cheater-achievement">
-    <strong>???</strong><p hidden>Использовать любой чит-код до открытия списка чит-кодов</p>
-  </article>
+  <article class="achievement-card achievement-locked" id="unstable-achievement"><strong>???</strong><p hidden>Нажмите на квадрат с прицелом на главной странице квеста ещё 10000 раз подряд</p></article>
+  <article class="achievement-card achievement-locked" id="cheater-achievement"><strong>???</strong><p hidden>Использовать любой чит-код до открытия списка чит-кодов</p></article>
 </main>
 <script>
-const curiousAchievement=document.getElementById('curious-achievement');
-function setAchievement(id,unlocked,title,description,lockedTitle,lockedDescription){
+function setAchievement(id,unlocked,title,description,lockedTitle,showLockedDescription=false){
   const card=document.getElementById(id),heading=card.querySelector('strong'),detail=card.querySelector('p');
   card.classList.toggle('achievement-unlocked',unlocked);
   card.classList.toggle('achievement-locked',!unlocked);
   if(heading)heading.textContent=unlocked?title:(lockedTitle||title);
-  if(detail){detail.hidden=!unlocked&&!lockedDescription;detail.textContent=unlocked?description:(lockedDescription||description);}
+  if(detail){detail.hidden=!unlocked&&!showLockedDescription;detail.textContent=description;}
   card.setAttribute('aria-label',(unlocked?title:(lockedTitle||title))+(unlocked?' — открыто':' — закрыто'));
 }
 function syncAchievements(){
+  const found=Math.min(35,Math.max(0,JSON.parse(localStorage.getItem('cj-progress-35')||'[]').length||0));
   const curious=localStorage.getItem('cj-master-prank-claimed')==='yes';
   const clicks=Math.max(0,Number.parseInt(localStorage.getItem('cj-secret-extra-clicks')||'0',10)||0);
   let baselines={};try{baselines=JSON.parse(localStorage.getItem('cj-achievement-click-baselines')||'{}');if(!baselines||typeof baselines!=='object')baselines={}}catch{}
   const progress=id=>Math.max(0,clicks-(Number(baselines[id])||0));
   const cheater=localStorage.getItem('cj-cheater-before-master')==='yes';
-  setAchievement('curious-achievement',curious,'Любопытной варваре...','Нажмите на квадрат с прицелом на главной странице квеста 15 раз подряд', 'Любопытной варваре...');
+  setAchievement('first-find-achievement',found>=1,'Первая находка','Найдите первую картинку',null,true);
+  setAchievement('beginning-achievement',found>=10,'Это только начало','Найдите 10 картинок',null,true);
+  setAchievement('continuation-achievement',found>=20,'Продолжение пути','Найдите 20 картинок',null,true);
+  setAchievement('second-level-achievement',false,'Искренний интерес','Разблокируйте второй уровень',null,true);
+  setAchievement('end-achievement',found>=35,'Конец?','Найдите 35 картинок',null,true);
+  setAchievement('curious-achievement',curious,'Любопытной варваре...','Нажмите на квадрат с прицелом на главной странице квеста 15 раз подряд');
   setAchievement('persistent-achievement',progress('persistent')>=50,'Настойчивый','Нажмите на квадрат с прицелом на главной странице квеста ещё 50 раз подряд');
   setAchievement('stubborn-achievement',progress('stubborn')>=200,'Особенно настырный','Нажмите на квадрат с прицелом на главной странице квеста ещё 200 раз подряд');
   setAchievement('insane-achievement',progress('insane')>=1000,'Совсем ненормальный','Нажмите на квадрат с прицелом на главной странице квеста ещё 1000 раз подряд');
-  setAchievement('unstable-achievement',progress('unstable')>=10000,'полнейший неадекват','Нажмите на квадрат с прицелом на главной странице квеста ещё 10000 раз подряд');
+  setAchievement('unstable-achievement',progress('unstable')>=10000,'полнейший неадекват','Нажмите на квадрат с прицелом на главной странице квеста ещё 10000 раз подряд','???');
   setAchievement('cheater-achievement',cheater,'Читер!','Использовать любой чит-код до открытия списка чит-кодов','???');
 }
 syncAchievements();
