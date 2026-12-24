@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Трофеи — Где СиДжей?</title>
+<style>
+:root{color-scheme:dark;--line:#66552d;--gold:#f2c94c;--green:#a6d64f;--muted:#c0b99e;--white:#fff4d6}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:24px 16px 40px;max-width:560px;min-height:100vh;background:linear-gradient(155deg,#252315 0%,#11120e 48%,#080907 100%);color:var(--white);font:16px/1.5 Impact,'Arial Narrow',system-ui,sans-serif;letter-spacing:.15px}
+header{display:flex;align-items:center;gap:12px;margin:2px 0 22px}.brand-mark{display:grid;place-items:center;width:42px;height:42px;border:2px solid var(--gold);border-radius:4px;background:#242316;color:var(--gold);font-size:25px}
+h1{margin:0;color:var(--gold);font-size:clamp(25px,7vw,34px);line-height:1.05;letter-spacing:1px;text-transform:uppercase}.subtitle{margin:5px 0 0;color:var(--muted);font:12px system-ui,sans-serif;letter-spacing:1px}
+.panel{padding:18px;border:1px solid var(--line);border-radius:4px;background:linear-gradient(145deg,#292719,#171710);box-shadow:4px 5px 0 #0008}
+.section-label{margin:0 0 12px;color:var(--gold);font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+.trophy-card{margin-top:12px;padding:15px;border:1px solid #8a783e;border-left:4px solid var(--gold);border-radius:4px;background:linear-gradient(145deg,#292719,#171710);box-shadow:4px 5px 0 #0008}
+.trophy-card strong{display:block;color:var(--gold);font-size:15px;letter-spacing:.7px;text-transform:uppercase}.trophy-card p{margin:7px 0 0;color:#d4cbb0;font:13px/1.6 system-ui,sans-serif}
+.trophy-locked{border-color:#62645f;border-left-color:#777a75;background:linear-gradient(145deg,#242521,#171815);filter:saturate(.35)}.trophy-locked strong{color:#a7aaa3}
+.trophy-image{display:block;width:100%;max-height:360px;object-fit:contain;margin-top:12px;border:1px solid #766334;border-radius:3px;background:#080907}
+.trophy-status{display:inline-block;margin-top:10px;padding:4px 8px;border:1px solid #647a3c;border-radius:3px;color:var(--green);font:800 11px system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase}
+.trophy-locked .trophy-status{border-color:#62645f;color:#aaa99f}
+.back{display:flex;align-items:center;justify-content:center;min-height:49px;margin-top:16px;padding:11px 13px;border:1px solid #8a783e;border-radius:3px;background:var(--gold);color:#171710;font:inherit;font-size:14px;font-weight:850;text-align:center;text-decoration:none;text-transform:uppercase;box-shadow:3px 3px 0 #000}.back:active{transform:scale(.98)}.back:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+</style>
+</head>
+<body>
+<header><div class="brand-mark" aria-hidden="true">🏆</div><div><h1>Трофеи</h1><p class="subtitle">ГДЕ СИДЖЕЙ? · КОЛЛЕКЦИЯ ТРОФЕЕВ</p></div></header>
+<main class="panel">
+  <h2 class="section-label">Секретные трофеи</h2>
+  <article class="trophy-card trophy-locked" id="diarievich-trophy">
+    <strong>???</strong>
+    <p>Найдите особенную картинку, чтобы получить этот трофей.</p>
+    <span class="trophy-status">Заблокирован</span>
+  </article>
+</main>
+<a class="back" href="./">← Назад к квесту</a>
+<script>
+function syncTrophies(){
+  const unlocked=localStorage.getItem('cj-secret-trophy-unlocked')==='yes';
+  const card=document.getElementById('diarievich-trophy');
+  card.classList.toggle('trophy-locked',!unlocked);
+  card.innerHTML=unlocked
+    ? '<strong>Диареевич наливает пиво</strong><p>Секретная трофейная картинка найдена. Заодно открыт режим испытания на время.</p><img class="trophy-image" src="./Диареевич%20наливает%20пиво.jpg" alt="Диареевич наливает пиво"><span class="trophy-status">Получен</span>'
+    : '<strong>???</strong><p>Найдите особенную картинку, чтобы получить этот трофей.</p><span class="trophy-status">Заблокирован</span>';
+}
+syncTrophies();
+window.addEventListener('pageshow',syncTrophies);
+window.addEventListener('focus',syncTrophies);
+window.addEventListener('storage',syncTrophies);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncTrophies()});
+</script>
+</body>
+</html>
