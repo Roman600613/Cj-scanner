@@ -293,13 +293,9 @@ function showToast(message,label){
   setTimeout(()=>{if(!card.isConnected)return;card.classList.add('dismissed');card.style.transform='translateY(-5px)';setTimeout(()=>card.remove(),180)},4800);
 }
 const toastObserver=new MutationObserver(records=>{
-  const changedMsg=records.some(r=>r.target===msg||msg.contains(r.target));
   const changedLast=records.some(r=>r.target===$('last')||$('last').contains(r.target));
-  if(msg.querySelector('.quest-loading'))return;
-  if(changedMsg){const value=msg.textContent.trim();if(value)showToast(value,'Уведомление');}
   if(changedLast){const value=$('last').textContent.trim();if(value)showToast(value,'Уведомление');}
 });
-toastObserver.observe(msg,{childList:true,characterData:true,subtree:true});
 toastObserver.observe($('last'),{childList:true,characterData:true,subtree:true});
 
 let secretClickCount=0,secretClickTimer=null;
