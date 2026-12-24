@@ -28,6 +28,17 @@ a:focus-visible{outline:2px solid var(--green);outline-offset:4px}
 .code-pair .code{min-width:0}
 .code-pair code{font-size:13px}
 @media(max-width:370px){.code-pair{grid-template-columns:1fr}}
+.subheading{margin:18px 0 8px;color:#d9c477;font-size:13px;letter-spacing:.8px;text-transform:uppercase}
+.developer-gate{border-top-color:#9b4949}
+.developer-gate h2{color:#e77b70}
+.developer-form{display:flex;gap:8px;margin-top:12px}
+.developer-form input{min-width:0;flex:1;padding:11px 10px;border:1px solid #76504a;border-radius:3px;background:#0d0e0a;color:var(--white);font:14px system-ui,sans-serif}
+.developer-form input:focus{outline:2px solid #e77b70;outline-offset:2px}
+.developer-form button{min-height:42px;padding:8px 13px;border:1px solid #b75f56;background:#632d29;color:#fff0df;font-size:12px}
+.code-feedback{min-height:18px;margin:9px 0 0;color:#e77b70;font:12px system-ui,sans-serif}
+#developer-code-list{margin-top:15px;padding-top:12px;border-top:1px dashed #81504a}
+#developer-code-list[hidden]{display:none}
+
 
 </style>
 </head>
@@ -38,16 +49,9 @@ a:focus-visible{outline:2px solid var(--green);outline-offset:4px}
 <p class="intro">Актуальный справочник служебных кодов проекта. Вводи комбинации в поле «Чит-коды» на главной странице. Регистр букв не имеет значения.</p>
 
 <section class="group">
-<h2>Доступ и управление</h2>
-<div class="code-grid">
-<div class="code"><code>allcodes1402</code><p>Активирует кнопку «Чит-коды» на главной странице и открывает доступ к этому списку.</p></div>
-<div class="code"><code>resetsecret1402</code><p>Сбрасывает пасхалку с прицелом и мастер-активацию. Кнопка «Чит-коды» снова скрывается; пасхалку можно пройти заново.</p></div>
-</div>
-</section>
-
-<section class="group">
-<h2>Простые достижения</h2>
-<p class="group-intro">Нумерация соответствует порядку карточек в разделе простых достижений.</p>
+<h2>Публичные чит-коды</h2>
+<p class="group-intro">Эти команды доступны после активации мастер-кода. Они позволяют открывать и сбрасывать достижения.</p>
+<h3 class="subheading">Простые достижения</h3>
 <div class="code-grid">
 <div class="code-pair"><div class="code"><code>openachive1</code><p>Открыть «Первая находка».</p></div><div class="code"><code>resetachive1</code><p>Сбросить «Первая находка».</p></div></div>
 <div class="code-pair"><div class="code"><code>openachive2</code><p>Открыть «Это только начало».</p></div><div class="code"><code>resetachive2</code><p>Сбросить «Это только начало».</p></div></div>
@@ -55,22 +59,17 @@ a:focus-visible{outline:2px solid var(--green);outline-offset:4px}
 <div class="code-pair"><div class="code"><code>openachive4</code><p>Открыть «Искренний интерес».</p></div><div class="code"><code>resetachive4</code><p>Сбросить «Искренний интерес».</p></div></div>
 <div class="code-pair"><div class="code"><code>openachive5</code><p>Открыть «Конец?».</p></div><div class="code"><code>resetachive5</code><p>Сбросить «Конец?».</p></div></div>
 </div>
-</section>
 
-<section class="group">
-<h2>Особые достижения</h2>
-<p class="group-intro">Нумерация особых достижений. Команды открытия и сброса не затрагивают другие карточки.</p>
+<h3 class="subheading">Особые достижения</h3>
 <div class="code-grid">
 <div class="code-pair"><div class="code"><code>openspecialachive1</code><p>Открыть «Любопытной варваре...».</p></div><div class="code"><code>resetspecialachive1</code><p>Сбросить «Любопытной варваре...».</p></div></div>
 <div class="code-pair"><div class="code"><code>openspecialachive2</code><p>Открыть «Настойчивый».</p></div><div class="code"><code>resetspecialachive2</code><p>Сбросить «Настойчивый».</p></div></div>
 <div class="code-pair"><div class="code"><code>openspecialachive3</code><p>Открыть «Особенно настырный».</p></div><div class="code"><code>resetspecialachive3</code><p>Сбросить «Особенно настырный».</p></div></div>
 <div class="code-pair"><div class="code"><code>openspecialachive4</code><p>Открыть «Совсем ненормальный».</p></div><div class="code"><code>resetspecialachive4</code><p>Сбросить «Совсем ненормальный».</p></div></div>
 </div>
-</section>
 
-<section class="group">
-<h2>Секретные достижения</h2>
-<p class="group-intro">Открытые секретные достижения подсвечиваются красным. Закрытые показывают только ???.</p>
+<h3 class="subheading">Секретные достижения</h3>
+<p class="group-intro">Закрытые секретные достижения показывают только ???, открытые подсвечиваются красным.</p>
 <div class="code-grid">
 <div class="code-pair"><div class="code"><code>opensecretachive1</code><p>Открыть «полнейший неадекват».</p></div><div class="code"><code>resetsecretachive1</code><p>Сбросить «полнейший неадекват».</p></div></div>
 <div class="code-pair"><div class="code"><code>opensecretachive2</code><p>Открыть «Читер!».</p></div><div class="code"><code>resetsecretachive2</code><p>Сбросить «Читер!».</p></div></div>
@@ -79,25 +78,59 @@ a:focus-visible{outline:2px solid var(--green);outline-offset:4px}
 </div>
 </section>
 
-<section class="group">
-<h2>Секретный трофей и испытание</h2>
+<section class="group developer-gate">
+<h2>Раздел разработчика</h2>
+<p class="group-intro">Дополнительные команды управления проектом. Введи личный код доступа, чтобы открыть этот раздел.</p>
+<form id="developer-unlock-form" class="developer-form">
+<input id="developer-access-code" type="password" autocomplete="off" placeholder="Личный код разработчика" aria-label="Личный код разработчика">
+<button type="submit">Открыть</button>
+</form>
+<p id="developer-feedback" class="code-feedback" role="status" aria-live="polite"></p>
+<div id="developer-code-list" hidden>
+<h3 class="subheading">Управление и сброс</h3>
 <div class="code-grid">
-<div class="code"><code>opentrophy1</code><p>Открывает секретный трофей №1 «Диареевич наливает пиво» и разблокирует испытание на время.</p></div>
-<div class="code"><code>closetrophy1</code><p>Закрывает секретный трофей №1 и блокирует испытание на время.</p></div>
+<div class="code"><code>resetsecret1402</code><p>Сбрасывает пасхалку с прицелом и мастер-активацию. Кнопка «Чит-коды» на главной снова скрывается.</p></div>
+</div>
+<h3 class="subheading">Секретный трофей и испытание</h3>
+<div class="code-grid">
+<div class="code"><code>opentrophy1</code><p>Открывает трофей №1 «Диареевич наливает пиво» и разблокирует испытание на время.</p></div>
+<div class="code"><code>closetrophy1</code><p>Закрывает трофей №1 и блокирует испытание на время.</p></div>
 <div class="code"><code>unblock1402</code><p>Принудительно разблокирует испытание на время.</p></div>
 <div class="code"><code>block1402</code><p>Принудительно блокирует испытание на время.</p></div>
 </div>
-</section>
-
-<section class="group">
-<h2>Пасхалки и необычные команды</h2>
+<h3 class="subheading">Секретные события</h3>
 <div class="code-grid">
-<div class="code"><code>где синий попугай?</code><p>Запускает имитацию критического сбоя приложения и открывает секретное достижение «Где он?». Прогресс при этом сохраняется.</p></div>
-<div class="code"><code>дай ачивку</code><p>Выдаёт достижение «Ачивка» при первом вводе. Повторные просьбы не выдают его заново.</p></div>
+<div class="code"><code>где синий попугай?</code><p>Запускает имитацию критического сбоя приложения и открывает достижение «Где он?». Прогресс сохраняется.</p></div>
+<div class="code"><code>дай ачивку</code><p>Выдаёт достижение «Ачивка» при первом вводе.</p></div>
+</div>
 </div>
 </section>
 
 <a href="./">← Назад к квесту</a>
 </main>
-</body>
+<script>
+const DEVELOPER_ACCESS_CODE='CJ-DEV-1402-ROOT-7K9Q';
+const developerForm=document.getElementById('developer-unlock-form');
+const developerInput=document.getElementById('developer-access-code');
+const developerList=document.getElementById('developer-code-list');
+const developerFeedback=document.getElementById('developer-feedback');
+function syncDeveloperSection(){
+  let unlocked=false;try{unlocked=localStorage.getItem('cj-developer-cheats-unlocked')==='yes'}catch{}
+  developerList.hidden=!unlocked;
+  return unlocked;
+}
+syncDeveloperSection();
+developerForm.addEventListener('submit',event=>{
+  event.preventDefault();
+  if(developerInput.value.trim().toUpperCase()===DEVELOPER_ACCESS_CODE){
+    try{localStorage.setItem('cj-developer-cheats-unlocked','yes')}catch{}
+    developerList.hidden=false;
+    developerFeedback.textContent='Доступ разработчика открыт.';
+    developerInput.value='';
+  }else{
+    developerFeedback.textContent='Неверный код доступа.';
+    developerInput.select();
+  }
+});
+</script></body>
 </html>
