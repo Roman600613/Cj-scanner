@@ -19,6 +19,8 @@ h1{margin:0;color:var(--gold);font-size:clamp(25px,7vw,34px);line-height:1.05;le
 .achievement-locked strong{color:#a7aaa3}
 .achievement-unlocked{border-color:var(--gold);border-left-color:var(--gold);box-shadow:0 0 12px #f2c94c55,4px 5px 0 #0008}
 .achievement-unlocked strong{color:var(--gold)}
+.secret-achievement-unlocked.achievement-unlocked{border-color:#e34b4b;border-left-color:#ff3434;box-shadow:0 0 14px #ff303055,4px 5px 0 #0008}
+.secret-achievement-unlocked.achievement-unlocked strong{color:#ff5555}
 .empty-icon{font-size:34px;color:var(--gold);line-height:1.2}.empty strong{display:block;margin:10px 0 5px;color:var(--gold);font-size:17px;text-transform:uppercase}.empty p{margin:0;color:#d4cbb0;font:13px/1.6 system-ui,sans-serif}
 .back{display:flex;align-items:center;justify-content:center;min-height:49px;margin-top:16px;padding:11px 13px;border:1px solid #8a783e;border-radius:3px;background:var(--gold);color:#171710;font:inherit;font-size:14px;font-weight:850;text-align:center;text-decoration:none;text-transform:uppercase;box-shadow:3px 3px 0 #000}.back:active{transform:scale(.98)}.back:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 </style>
@@ -44,7 +46,7 @@ h1{margin:0;color:var(--gold);font-size:clamp(25px,7vw,34px);line-height:1.05;le
   <h2 class="section-label">Секретные достижения</h2>
   <article class="achievement-card achievement-locked" id="unstable-achievement"><strong>???</strong><p hidden>Нажмите на квадрат с прицелом на главной странице квеста ещё 10000 раз подряд</p></article>
   <article class="achievement-card achievement-locked" id="cheater-achievement"><strong>???</strong><p hidden>Использовать любой чит-код до открытия списка чит-кодов</p></article>
-  <article class="achievement-card achievement-locked" id="freebie-achievement"><strong>???</strong><p hidden>Вы попросили — мы дали</p></article>
+  <article class="achievement-card achievement-locked" id="freebie-achievement"><strong>???</strong><p hidden>Вы попросили — мы дали</p></article>\n  <article class="achievement-card achievement-locked" id="where-achievement"><strong>???</strong><p hidden>Кого ты ищешь?</p></article>
 </main>
 <script>
 function setAchievement(id,unlocked,title,description,lockedTitle,showLockedDescription=false){
@@ -75,6 +77,9 @@ function syncAchievements(){
   setAchievement('cheater-achievement',cheater,'Читер!','Использовать любой чит-код до открытия списка чит-кодов','???');
   const freebie=localStorage.getItem('cj-achievement-freebie-unlocked')==='yes';
   setAchievement('freebie-achievement',freebie,'Ачивка','Вы попросили — мы дали','???');
+  const whereUnlocked=localStorage.getItem('cj-achievement-where-unlocked')==='yes';
+  setAchievement('where-achievement',whereUnlocked,'Где он?','Кого ты ищешь?','???');
+  document.querySelectorAll('.secret-achievements .achievement-card').forEach(card=>card.classList.toggle('secret-achievement-unlocked',card.classList.contains('achievement-unlocked')));
 }
 syncAchievements();
 window.addEventListener('pageshow',syncAchievements);
