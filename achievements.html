@@ -51,6 +51,9 @@ h1{margin:0;color:var(--gold);font-size:clamp(25px,7vw,34px);line-height:1.05;le
 </main>
 <script>
 function setAchievement(id,unlocked,title,description,lockedTitle,showLockedDescription=false){
+  let overrides={};try{overrides=JSON.parse(localStorage.getItem('cj-achievement-code-overrides')||'{}');if(!overrides||typeof overrides!=='object'||Array.isArray(overrides))overrides={}}catch{}
+  const overrideKey={'first-find-achievement':'first-find','beginning-achievement':'beginning','continuation-achievement':'continuation','second-level-achievement':'second-level','end-achievement':'end','curious-achievement':'curious','persistent-achievement':'persistent','stubborn-achievement':'stubborn','insane-achievement':'insane','unstable-achievement':'unstable','cheater-achievement':'cheater','freebie-achievement':'freebie','where-achievement':'where'}[id];
+  if(overrideKey&&Object.prototype.hasOwnProperty.call(overrides,overrideKey))unlocked=overrides[overrideKey]===true;
   const card=document.getElementById(id),heading=card.querySelector('strong'),detail=card.querySelector('p');
   card.classList.toggle('achievement-unlocked',unlocked);
   card.classList.toggle('achievement-locked',!unlocked);
