@@ -212,26 +212,36 @@ function sfx(kind){if(!soundsOn)return;try{unlockAudio();if(!audioCtx)return;con
 $('sfx').onclick=()=>{soundsOn=!soundsOn;try{localStorage.setItem('cj-sounds',soundsOn?'on':'off')}catch{};updateSoundButton();if(soundsOn){unlockAudio()}};
 $('voice').onclick=()=>{voiceOn=!voiceOn;try{localStorage.setItem('cj-voice',voiceOn?'on':'off')}catch{};if(!voiceOn&&'speechSynthesis' in window)speechSynthesis.cancel();updateVoiceButton();if(voiceOn)say('Голосовое сопровождение включено.');};
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.id==='brand-secret-button')return;const kind={start:'startButton',stop:'stopButton',voice:'voiceButton',reset:'resetButton',sfx:'toggleButton'}[b.id]||'toggleButton';if(b.id==='sfx'&&!soundsOn)return;sfx(kind)});
+document.addEventListener('click',e=>{const a=e.target.closest('a.action-link');if(!a||!soundsOn)return;e.preventDefault();sfx('toggleButton');setTimeout(()=>{location.href=a.href},150)});
 document.addEventListener('click',e=>{const a=e.target.closest('a.help-link');if(!a)return;if(!soundsOn)return;e.preventDefault();sfx('toggleButton');setTimeout(()=>{location.href=a.href},150)});
 updateSoundButton();updateVoiceButton();render();
 
 function notifyAchievement(id,title){if(achievementNotifications.includes(id))return;achievementNotifications.push(id);try{localStorage.setItem('cj-achievement-notifications',JSON.stringify(achievementNotifications))}catch{};showToast(`Получено достижение: «${title}»`,'Достижение получено');}
 function checkFindAchievementNotifications(){if(found.size===1&&!firstFindNotified){firstFindNotified=true;try{localStorage.setItem('cj-first-find-notified','yes')}catch{};notifyAchievement('first-find','Первая находка')}if(found.size>=10)notifyAchievement('find-10','Это только начало');if(found.size>=20)notifyAchievement('find-20','Продолжение пути');if(found.size>=35)notifyAchievement('find-35','Конец?');}
-let secretExtraClickStreak=0,secretExtraClickTimer=null;
-function achievementClickProgress(id){return secretExtraClickStreak;}
+let secretExtraClickStreak=Math.max(0,Number.parseInt(localStorage.getItem('cj-secret-extra-click-streak')||'0',10)||0),secretExtraClickTimer=null;
+let secretExtraClickLastAt=Math.max(0,Number.parseInt(localStorage.getItem('cj-secret-extra-click-last-at')||'0',10)||0);
+if(Date.now()-secretExtraClickLastAt>3000){secretExtraClickStreak=0;try{localStorage.removeItem('cj-secret-extra-click-streak');localStorage.removeItem('cj-secret-extra-click-last-at')}catch{}}
+function achievementClickProgress(id){return Date.now()-secretExtraClickLastAt<=3000?secretExtraClickStreak:0;}
 function checkClickAchievementNotifications(){
   if(prankClaimed)notifyAchievement('curious','Любопытной варваре...');
   const thresholds=[
-    {id:'persistent',group:'special',number:2,limit:50},
-    {id:'stubborn',group:'special',number:3,limit:200},
-    {id:'insane',group:'special',number:4,limit:1000},
-    {id:'unstable',group:'secret',number:1,limit:10000}
+    {id:'persistent',group:'special',number:2,limit:50,title:'Настойчивый'},
+    {id:'stubborn',group:'special',number:3,limit:200,title:'Особенно настырный'},
+    {id:'insane',group:'special',number:4,limit:1000,title:'Совсем ненормальный'},
+    {id:'unstable',group:'secret',number:1,limit:10000,title:'полнейший неадекват'}
   ];
+  let overrides={};
+  try{overrides=JSON.parse(localStorage.getItem('cj-achievement-code-overrides')||'{}');if(!overrides||typeof overrides!=='object'||Array.isArray(overrides))overrides={}}catch{}
   for(const item of thresholds){
-    if(achievementClickProgress(item.id)>=item.limit){
-      let overrides={};
-      try{overrides=JSON.parse(localStorage.getItem('cj-achievement-code-overrides')||'{}');if(!overrides||typeof overrides!=='object'||Array.isArray(overrides))overrides={}}catch{}
-      if(overrides[item.id]!==true)setAchievementCodeOverride(item.group,item.number,true);
+    if(achievementClickProgress(item.id)>=item.limit&&overrides[item.id]!==true){
+      overrides[item.id]=true;
+      try{localStorage.setItem('cj-achievement-code-overrides',JSON.stringify(overrides))}catch{}
+      const noticeId=item.id;
+      if(!achievementNotifications.includes(noticeId)){
+        achievementNotifications.push(noticeId);
+        try{localStorage.setItem('cj-achievement-notifications',JSON.stringify(achievementNotifications))}catch{}
+      }
+      showToast('Получено достижение: «'+item.title+'»','Достижение получено');
     }
   }
 }
@@ -265,8 +275,8 @@ function setAchievementCodeOverride(group,number,unlocked){
     if(item.id==='curious'){prankClaimed=false;secretClickCount=0;clearTimeout(secretClickTimer);try{localStorage.removeItem(prankClaimKey)}catch{}}
     if(['persistent','stubborn','insane','unstable'].includes(item.id)){
       achievementClickBaselines[item.id]=secretExtraClicks;
-      secretExtraClickStreak=0;clearTimeout(secretExtraClickTimer);
-      try{localStorage.setItem('cj-achievement-click-baselines',JSON.stringify(achievementClickBaselines))}catch{}
+      secretExtraClickStreak=0;secretExtraClickLastAt=0;clearTimeout(secretExtraClickTimer);
+      try{localStorage.setItem('cj-achievement-click-baselines',JSON.stringify(achievementClickBaselines));localStorage.removeItem('cj-secret-extra-click-streak');localStorage.removeItem('cj-secret-extra-click-last-at')}catch{}
     }
     if(item.id==='cheater'){try{localStorage.removeItem('cj-cheater-before-master')}catch{}}
     if(item.id==='freebie'){try{localStorage.removeItem('cj-achievement-freebie-unlocked')}catch{}}
@@ -338,10 +348,13 @@ function openSecretModal(){const modal=$('secret-modal');modal.classList.add('op
 $('brand-secret-button').addEventListener('click',()=>{
   if(prankClaimed){
     secretExtraClicks++;
+    const clickNow=Date.now();
+    if(clickNow-secretExtraClickLastAt>3000)secretExtraClickStreak=0;
     secretExtraClickStreak++;
+    secretExtraClickLastAt=clickNow;
     clearTimeout(secretExtraClickTimer);
-    secretExtraClickTimer=setTimeout(()=>{secretExtraClickStreak=0},3000);
-    try{localStorage.setItem('cj-secret-extra-clicks',String(secretExtraClicks))}catch{}
+    secretExtraClickTimer=setTimeout(()=>{secretExtraClickStreak=0;secretExtraClickLastAt=0;try{localStorage.removeItem('cj-secret-extra-click-streak');localStorage.removeItem('cj-secret-extra-click-last-at')}catch{}},3000);
+    try{localStorage.setItem('cj-secret-extra-clicks',String(secretExtraClicks));localStorage.setItem('cj-secret-extra-click-streak',String(secretExtraClickStreak));localStorage.setItem('cj-secret-extra-click-last-at',String(secretExtraClickLastAt))}catch{}
     checkClickAchievementNotifications();
     return;
   }
