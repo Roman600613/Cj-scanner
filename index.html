@@ -216,7 +216,8 @@ updateSoundButton();updateVoiceButton();render();
 
 function notifyAchievement(id,title){if(achievementNotifications.includes(id))return;achievementNotifications.push(id);try{localStorage.setItem('cj-achievement-notifications',JSON.stringify(achievementNotifications))}catch{};showToast(`Получено достижение: «${title}»`,'Достижение получено');}
 function checkFindAchievementNotifications(){if(found.size===1&&!firstFindNotified){firstFindNotified=true;try{localStorage.setItem('cj-first-find-notified','yes')}catch{};notifyAchievement('first-find','Первая находка')}if(found.size>=10)notifyAchievement('find-10','Это только начало');if(found.size>=20)notifyAchievement('find-20','Продолжение пути');if(found.size>=35)notifyAchievement('find-35','Конец?');}
-function achievementClickProgress(id){return Math.max(0,secretExtraClicks-(Number(achievementClickBaselines[id])||0));}
+let secretExtraClickStreak=0,secretExtraClickTimer=null;
+function achievementClickProgress(id){return secretExtraClickStreak;}
 function checkClickAchievementNotifications(){if(prankClaimed)notifyAchievement('curious','Любопытной варваре...');if(achievementClickProgress('persistent')>=50)notifyAchievement('persistent','Настойчивый');if(achievementClickProgress('stubborn')>=200)notifyAchievement('stubborn','Особенно настырный');if(achievementClickProgress('insane')>=1000)notifyAchievement('insane','Совсем ненормальный');if(achievementClickProgress('unstable')>=10000)notifyAchievement('unstable','полнейший неадекват');}
 const achievementCodeGroups={
   simple:[
@@ -304,6 +305,9 @@ function openSecretModal(){const modal=$('secret-modal');modal.classList.add('op
 $('brand-secret-button').addEventListener('click',()=>{
   if(prankClaimed){
     secretExtraClicks++;
+    secretExtraClickStreak++;
+    clearTimeout(secretExtraClickTimer);
+    secretExtraClickTimer=setTimeout(()=>{secretExtraClickStreak=0},3000);
     try{localStorage.setItem('cj-secret-extra-clicks',String(secretExtraClicks))}catch{}
     checkClickAchievementNotifications();
     return;
