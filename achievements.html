@@ -54,12 +54,12 @@ h1{margin:0;color:var(--gold);font-size:clamp(25px,7vw,34px);line-height:1.05;le
 </main>
 <script>
 const curiousAchievement=document.getElementById('curious-achievement');
-function setAchievement(id,unlocked,title,description,lockedTitle){
+function setAchievement(id,unlocked,title,description,lockedTitle,lockedDescription){
   const card=document.getElementById(id),heading=card.querySelector('strong'),detail=card.querySelector('p');
   card.classList.toggle('achievement-unlocked',unlocked);
   card.classList.toggle('achievement-locked',!unlocked);
   if(heading)heading.textContent=unlocked?title:(lockedTitle||title);
-  if(detail){detail.hidden=!unlocked;detail.textContent=description;}
+  if(detail){detail.hidden=!unlocked&&!lockedDescription;detail.textContent=unlocked?description:(lockedDescription||description);}
   card.setAttribute('aria-label',(unlocked?title:(lockedTitle||title))+(unlocked?' — открыто':' — закрыто'));
 }
 function syncAchievements(){
@@ -72,7 +72,7 @@ function syncAchievements(){
   setAchievement('persistent-achievement',progress('persistent')>=50,'Настойчивый','Нажмите на квадрат с прицелом на главной странице квеста ещё 50 раз подряд');
   setAchievement('stubborn-achievement',progress('stubborn')>=200,'Особенно настырный','Нажмите на квадрат с прицелом на главной странице квеста ещё 200 раз подряд');
   setAchievement('insane-achievement',progress('insane')>=1000,'Совсем ненормальный','Нажмите на квадрат с прицелом на главной странице квеста ещё 1000 раз подряд');
-  setAchievement('unstable-achievement',progress('unstable')>=10000,'полнейший неадекват','Нажмите на квадрат с прицелом на главной странице квеста ещё 10000 раз подряд','???');
+  setAchievement('unstable-achievement',progress('unstable')>=10000,'полнейший неадекват','Нажмите на квадрат с прицелом на главной странице квеста ещё 10000 раз подряд','???','???');
   setAchievement('cheater-achievement',cheater,'Читер!','Использовать любой чит-код до открытия списка чит-кодов','???');
 }
 syncAchievements();
