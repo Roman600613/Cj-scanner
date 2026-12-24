@@ -244,6 +244,8 @@ function setAchievementCodeOverride(group,number,unlocked){
   overrides[item.id]=unlocked;
   try{localStorage.setItem('cj-achievement-code-overrides',JSON.stringify(overrides))}catch{return null}
   if(!unlocked){
+    if(group==='special'&&item.id==='curious'){prankClaimed=false;secretClickCount=0;clearTimeout(secretClickTimer);try{localStorage.removeItem(prankClaimKey)}catch{}}
+    if(['persistent','stubborn','insane','unstable'].includes(item.id)){achievementClickBaselines[item.id]=secretExtraClicks;try{localStorage.setItem('cj-achievement-click-baselines',JSON.stringify(achievementClickBaselines))}catch{}}
     const noticeIds={ 'first-find':'first-find','beginning':'find-10','continuation':'find-20','end':'find-35','curious':'curious','persistent':'persistent','stubborn':'stubborn','insane':'insane','unstable':'unstable','cheater':'cheater','freebie':'freebie','where':'where' };
     const noticeId=noticeIds[item.id];if(noticeId){achievementNotifications=achievementNotifications.filter(x=>x!==noticeId);try{localStorage.setItem('cj-achievement-notifications',JSON.stringify(achievementNotifications))}catch{}}
   }else if(item.id==='curious'){
