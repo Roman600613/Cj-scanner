@@ -62,12 +62,14 @@ function setAchievement(id,unlocked,title,description,lockedTitle){
 function syncAchievements(){
   const curious=localStorage.getItem('cj-master-prank-claimed')==='yes';
   const clicks=Math.max(0,Number.parseInt(localStorage.getItem('cj-secret-extra-clicks')||'0',10)||0);
+  let baselines={};try{baselines=JSON.parse(localStorage.getItem('cj-achievement-click-baselines')||'{}');if(!baselines||typeof baselines!=='object')baselines={}}catch{}
+  const progress=id=>Math.max(0,clicks-(Number(baselines[id])||0));
   const cheater=localStorage.getItem('cj-cheater-before-master')==='yes';
   setAchievement('curious-achievement',curious,'Любопытной варваре...','Нажмите на квадрат с прицелом на главной странице квеста 15 раз подряд', 'Любопытной варваре...');
-  setAchievement('persistent-achievement',clicks>=50,'Настойчивый','Нажмите на квадрат с прицелом на главной странице квеста ещё 50 раз подряд');
-  setAchievement('stubborn-achievement',clicks>=200,'Особенно настырный','Нажмите на квадрат с прицелом на главной странице квеста ещё 200 раз подряд');
-  setAchievement('insane-achievement',clicks>=1000,'Совсем ненормальный','Нажмите на квадрат с прицелом на главной странице квеста ещё 1000 раз подряд');
-  setAchievement('unstable-achievement',clicks>=10000,'полнейший неадекват','Нажмите на квадрат с прицелом на главной странице квеста ещё 10000 раз подряд');
+  setAchievement('persistent-achievement',progress('persistent')>=50,'Настойчивый','Нажмите на квадрат с прицелом на главной странице квеста ещё 50 раз подряд');
+  setAchievement('stubborn-achievement',progress('stubborn')>=200,'Особенно настырный','Нажмите на квадрат с прицелом на главной странице квеста ещё 200 раз подряд');
+  setAchievement('insane-achievement',progress('insane')>=1000,'Совсем ненормальный','Нажмите на квадрат с прицелом на главной странице квеста ещё 1000 раз подряд');
+  setAchievement('unstable-achievement',progress('unstable')>=10000,'полнейший неадекват','Нажмите на квадрат с прицелом на главной странице квеста ещё 10000 раз подряд');
   setAchievement('cheater-achievement',cheater,'Читер!','Использовать любой чит-код до открытия списка чит-кодов','???');
 }
 syncAchievements();
