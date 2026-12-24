@@ -191,7 +191,7 @@ const names=`Сонный СиДжей за лекцией
 СиДжей среди огня`.split('\n');
 const $=id=>document.getElementById(id),v=$('video'),msg=$('msg'),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d'),found=new Set(),key='cj-progress-35';
 let C,orb,bf,refs=[],secretRef=null,secretStreak=0,stream,timer,busy=true,prev=-1,streak=0,done=false;
-const secretKey='cj-secret-trophy-unlocked',secretFile='Диареевич наливает пиво.jpg',prankClaimKey='cj-master-prank-claimed';
+const secretKey='cj-secret-trophy-unlocked',secretFile='Диареевич наливает пиво.png',prankClaimKey='cj-master-prank-claimed';
 let prankClaimed=localStorage.getItem(prankClaimKey)==='yes';
 let secretExtraClicks=Math.max(0,Number.parseInt(localStorage.getItem('cj-secret-extra-clicks')||'0',10)||0);
 let achievementNotifications=[];try{achievementNotifications=JSON.parse(localStorage.getItem('cj-achievement-notifications')||'[]');if(!Array.isArray(achievementNotifications))achievementNotifications=[]}catch{}
