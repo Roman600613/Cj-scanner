@@ -108,7 +108,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncAchiev
   }catch{}
  }
  document.addEventListener('click',e=>{
-  const control=e.target.closest('a,button');if(!control)return;
+  const control=e.target.closest('a,button');if(!control||localStorage.getItem('cj-sounds')==='off')return;
   clickSound();
   if(control.tagName==='A'&&control.href&&control.origin===location.origin&&!control.target&& !e.defaultPrevented){
    e.preventDefault();setTimeout(()=>{location.href=control.href},150);
