@@ -78,7 +78,8 @@ function syncAchievements(){
   setAchievement('cheater-achievement',cheater,'Читер!','Использовать любой чит-код до открытия списка чит-кодов','???');
   const freebie=localStorage.getItem('cj-achievement-freebie-unlocked')==='yes';
   setAchievement('freebie-achievement',freebie,'Ачивка','Вы попросили — мы дали','???');
-  const whereUnlocked=localStorage.getItem('cj-achievement-where-unlocked')==='yes';
+  let whereUnlocked=localStorage.getItem('cj-achievement-where-unlocked')==='yes';
+  if(!whereUnlocked){try{const notices=JSON.parse(localStorage.getItem('cj-achievement-notifications')||'[]');whereUnlocked=Array.isArray(notices)&&notices.includes('where');}catch{}}
   setAchievement('where-achievement',whereUnlocked,'Где он?','Кого ты ищешь?','???');
   document.querySelectorAll('.secret-achievements .achievement-card').forEach(card=>card.classList.toggle('secret-achievement-unlocked',card.classList.contains('achievement-unlocked')));
 }
