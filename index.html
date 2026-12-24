@@ -317,7 +317,6 @@ $('brand-secret-button').addEventListener('click',()=>{
   if(prankClaimed){
     secretExtraClicks++;
     secretExtraClickStreak++;
-    try{localStorage.setItem('cj-secret-extra-clicks',String(secretExtraClicks));localStorage.setItem('cj-secret-extra-click-streak-best',String(Math.max(secretExtraClickStreak,Number.parseInt(localStorage.getItem('cj-secret-extra-click-streak-best')||'0',10)||0)))}catch{}
     clearTimeout(secretExtraClickTimer);
     secretExtraClickTimer=setTimeout(()=>{secretExtraClickStreak=0},3000);
     try{localStorage.setItem('cj-secret-extra-clicks',String(secretExtraClicks))}catch{}
