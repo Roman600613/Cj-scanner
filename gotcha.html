@@ -17,19 +17,86 @@ code{display:block;margin-bottom:5px;color:var(--green);font:900 15px/1.4 ui-mon
 .code p{margin:0;color:#e8dfc4;font:13px/1.45 system-ui,sans-serif}
 a{display:inline-block;margin-top:18px;padding:11px 15px;border:1px solid #ffe27a;border-radius:3px;background:var(--gold);color:#171710;text-decoration:none;font-weight:900;text-transform:uppercase;box-shadow:3px 3px 0 #000}
 a:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+.group{margin-top:22px;padding-top:15px;border-top:1px solid #62552f}
+.group h2{margin:0 0 10px;color:var(--gold);font-size:15px;letter-spacing:1.2px;text-transform:uppercase}
+.group-intro{margin:0 0 10px;color:var(--muted);font:12px/1.5 system-ui,sans-serif}
+.code-grid{display:grid;grid-template-columns:1fr;gap:9px}
+.code{margin:0;padding:11px 12px;border:1px solid #61552f;border-left:3px solid #8eaa4c;border-radius:3px;background:#10110c}
+.code code{margin-bottom:4px}
+.code p{margin:0;color:#e8dfc4;font:13px/1.45 system-ui,sans-serif}
+.code-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.code-pair .code{min-width:0}
+.code-pair code{font-size:13px}
+@media(max-width:370px){.code-pair{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
 <main class="panel">
 <span class="eyebrow">CJ SEARCH PROJECT // SECRET ACCESS</span>
 <h1>Список чит-кодов</h1>
-<p class="intro">Все служебные комбинации, добавленные на данный момент. Вводи их в поле «Чит-коды» на главной странице.</p>
-<section class="code"><code>allcodes1402</code><p>Открывает эту страницу со списком всех известных чит-кодов.</p></section>
-<section class="code"><code>opentrophy1</code><p>Открывает секретный трофей №1 и разблокирует испытание на время.</p></section>
-<section class="code"><code>closetrophy1</code><p>Закрывает секретный трофей №1 и сбрасывает его разблокировку.</p></section>
-<section class="code"><code>block1402</code><p>Блокирует испытание на время.</p></section>
-<section class="code"><code>unblock1402</code><p>Разблокирует испытание на время.</p></section>
-<section class="code"><code>resetsecret1402</code><p>Сбрасывает пасхалку с прицелом: после этого её снова можно открыть пятнадцатью нажатиями.</p></section>
+<p class="intro">Актуальный справочник служебных кодов проекта. Вводи комбинации в поле «Чит-коды» на главной странице. Регистр букв не имеет значения.</p>
+
+<section class="group">
+<h2>Доступ и управление</h2>
+<div class="code-grid">
+<div class="code"><code>allcodes1402</code><p>Активирует кнопку «Чит-коды» на главной странице и открывает доступ к этому списку.</p></div>
+<div class="code"><code>resetsecret1402</code><p>Сбрасывает пасхалку с прицелом и мастер-активацию. Кнопка «Чит-коды» снова скрывается; пасхалку можно пройти заново.</p></div>
+</div>
+</section>
+
+<section class="group">
+<h2>Простые достижения</h2>
+<p class="group-intro">Нумерация соответствует порядку карточек в разделе простых достижений.</p>
+<div class="code-grid">
+<div class="code-pair"><div class="code"><code>openachive1</code><p>Открыть «Первая находка».</p></div><div class="code"><code>resetachive1</code><p>Сбросить «Первая находка».</p></div></div>
+<div class="code-pair"><div class="code"><code>openachive2</code><p>Открыть «Это только начало».</p></div><div class="code"><code>resetachive2</code><p>Сбросить «Это только начало».</p></div></div>
+<div class="code-pair"><div class="code"><code>openachive3</code><p>Открыть «Продолжение пути».</p></div><div class="code"><code>resetachive3</code><p>Сбросить «Продолжение пути».</p></div></div>
+<div class="code-pair"><div class="code"><code>openachive4</code><p>Открыть «Искренний интерес».</p></div><div class="code"><code>resetachive4</code><p>Сбросить «Искренний интерес».</p></div></div>
+<div class="code-pair"><div class="code"><code>openachive5</code><p>Открыть «Конец?».</p></div><div class="code"><code>resetachive5</code><p>Сбросить «Конец?».</p></div></div>
+</div>
+</section>
+
+<section class="group">
+<h2>Особые достижения</h2>
+<p class="group-intro">Нумерация особых достижений. Команды открытия и сброса не затрагивают другие карточки.</p>
+<div class="code-grid">
+<div class="code-pair"><div class="code"><code>openspecialachive1</code><p>Открыть «Любопытной варваре...».</p></div><div class="code"><code>resetspecialachive1</code><p>Сбросить «Любопытной варваре...».</p></div></div>
+<div class="code-pair"><div class="code"><code>openspecialachive2</code><p>Открыть «Настойчивый».</p></div><div class="code"><code>resetspecialachive2</code><p>Сбросить «Настойчивый».</p></div></div>
+<div class="code-pair"><div class="code"><code>openspecialachive3</code><p>Открыть «Особенно настырный».</p></div><div class="code"><code>resetspecialachive3</code><p>Сбросить «Особенно настырный».</p></div></div>
+<div class="code-pair"><div class="code"><code>openspecialachive4</code><p>Открыть «Совсем ненормальный».</p></div><div class="code"><code>resetspecialachive4</code><p>Сбросить «Совсем ненормальный».</p></div></div>
+</div>
+</section>
+
+<section class="group">
+<h2>Секретные достижения</h2>
+<p class="group-intro">Открытые секретные достижения подсвечиваются красным. Закрытые показывают только ???.</p>
+<div class="code-grid">
+<div class="code-pair"><div class="code"><code>opensecretachive1</code><p>Открыть «полнейший неадекват».</p></div><div class="code"><code>resetsecretachive1</code><p>Сбросить «полнейший неадекват».</p></div></div>
+<div class="code-pair"><div class="code"><code>opensecretachive2</code><p>Открыть «Читер!».</p></div><div class="code"><code>resetsecretachive2</code><p>Сбросить «Читер!».</p></div></div>
+<div class="code-pair"><div class="code"><code>opensecretachive3</code><p>Открыть «Ачивка».</p></div><div class="code"><code>resetsecretachive3</code><p>Сбросить «Ачивка».</p></div></div>
+<div class="code-pair"><div class="code"><code>opensecretachive4</code><p>Открыть «Где он?».</p></div><div class="code"><code>resetsecretachive4</code><p>Сбросить «Где он?».</p></div></div>
+</div>
+</section>
+
+<section class="group">
+<h2>Секретный трофей и испытание</h2>
+<div class="code-grid">
+<div class="code"><code>opentrophy1</code><p>Открывает секретный трофей №1 «Диареевич наливает пиво» и разблокирует испытание на время.</p></div>
+<div class="code"><code>closetrophy1</code><p>Закрывает секретный трофей №1 и блокирует испытание на время.</p></div>
+<div class="code"><code>unblock1402</code><p>Принудительно разблокирует испытание на время.</p></div>
+<div class="code"><code>block1402</code><p>Принудительно блокирует испытание на время.</p></div>
+</div>
+</section>
+
+<section class="group">
+<h2>Пасхалки и необычные команды</h2>
+<div class="code-grid">
+<div class="code"><code>где синий попугай?</code><p>Запускает имитацию критического сбоя приложения и открывает секретное достижение «Где он?». Прогресс при этом сохраняется.</p></div>
+<div class="code"><code>дай ачивку</code><p>Выдаёт достижение «Ачивка» при первом вводе. Повторные просьбы не выдают его заново.</p></div>
+</div>
+</section>
+
 <a href="./">← Назад к квесту</a>
 </main>
 </body>
