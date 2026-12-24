@@ -219,7 +219,22 @@ function notifyAchievement(id,title){if(achievementNotifications.includes(id))re
 function checkFindAchievementNotifications(){if(found.size===1&&!firstFindNotified){firstFindNotified=true;try{localStorage.setItem('cj-first-find-notified','yes')}catch{};notifyAchievement('first-find','Первая находка')}if(found.size>=10)notifyAchievement('find-10','Это только начало');if(found.size>=20)notifyAchievement('find-20','Продолжение пути');if(found.size>=35)notifyAchievement('find-35','Конец?');}
 let secretExtraClickStreak=0,secretExtraClickTimer=null;
 function achievementClickProgress(id){return secretExtraClickStreak;}
-function checkClickAchievementNotifications(){if(prankClaimed)notifyAchievement('curious','Любопытной варваре...');if(achievementClickProgress('persistent')>=50)notifyAchievement('persistent','Настойчивый');if(achievementClickProgress('stubborn')>=200)notifyAchievement('stubborn','Особенно настырный');if(achievementClickProgress('insane')>=1000)notifyAchievement('insane','Совсем ненормальный');if(achievementClickProgress('unstable')>=10000)notifyAchievement('unstable','полнейший неадекват');}
+function checkClickAchievementNotifications(){
+  if(prankClaimed)notifyAchievement('curious','Любопытной варваре...');
+  const thresholds=[
+    {id:'persistent',group:'special',number:2,limit:50},
+    {id:'stubborn',group:'special',number:3,limit:200},
+    {id:'insane',group:'special',number:4,limit:1000},
+    {id:'unstable',group:'secret',number:1,limit:10000}
+  ];
+  for(const item of thresholds){
+    if(achievementClickProgress(item.id)>=item.limit){
+      let overrides={};
+      try{overrides=JSON.parse(localStorage.getItem('cj-achievement-code-overrides')||'{}');if(!overrides||typeof overrides!=='object'||Array.isArray(overrides))overrides={}}catch{}
+      if(overrides[item.id]!==true)setAchievementCodeOverride(item.group,item.number,true);
+    }
+  }
+}
 const achievementCodeGroups={
   simple:[
     {id:'first-find',title:'Первая находка'},
