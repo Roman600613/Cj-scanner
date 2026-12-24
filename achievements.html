@@ -64,9 +64,8 @@ function setAchievement(id,unlocked,title,description,lockedTitle,showLockedDesc
 function syncAchievements(){
   const found=Math.min(35,Math.max(0,JSON.parse(localStorage.getItem('cj-progress-35')||'[]').length||0));
   const curious=localStorage.getItem('cj-master-prank-claimed')==='yes';
-  const clicks=Math.max(0,Number.parseInt(localStorage.getItem('cj-secret-extra-clicks')||'0',10)||0);
-  let baselines={};try{baselines=JSON.parse(localStorage.getItem('cj-achievement-click-baselines')||'{}');if(!baselines||typeof baselines!=='object')baselines={}}catch{}
-  const progress=id=>Math.max(0,clicks-(Number(baselines[id])||0));
+  const bestClickStreak=Math.max(0,Number.parseInt(localStorage.getItem('cj-secret-extra-click-streak-best')||'0',10)||0);
+  const progress=id=>bestClickStreak;
   const cheater=localStorage.getItem('cj-cheater-before-master')==='yes';
   setAchievement('first-find-achievement',found>=1,'Первая находка','Найдите первую картинку',null,true);
   setAchievement('beginning-achievement',found>=10,'Это только начало','Найдите 10 картинок',null,true);
