@@ -216,7 +216,6 @@ document.addEventListener('click',e=>{const a=e.target.closest('a.help-link');if
 updateSoundButton();updateVoiceButton();render();
 
 function notifyAchievement(id,title){if(achievementNotifications.includes(id))return;achievementNotifications.push(id);try{localStorage.setItem('cj-achievement-notifications',JSON.stringify(achievementNotifications))}catch{};showToast(`Получено достижение: «${title}»`,'Достижение получено');}
-if(localStorage.getItem('cj-achievement-where-pending-notification')==='yes'){try{localStorage.removeItem('cj-achievement-where-pending-notification')}catch{};notifyAchievement('where','Где он?')}
 function checkFindAchievementNotifications(){if(found.size===1&&!firstFindNotified){firstFindNotified=true;try{localStorage.setItem('cj-first-find-notified','yes')}catch{};notifyAchievement('first-find','Первая находка')}if(found.size>=10)notifyAchievement('find-10','Это только начало');if(found.size>=20)notifyAchievement('find-20','Продолжение пути');if(found.size>=35)notifyAchievement('find-35','Конец?');}
 let secretExtraClickStreak=0,secretExtraClickTimer=null;
 function achievementClickProgress(id){return secretExtraClickStreak;}
@@ -294,6 +293,16 @@ function showToast(message,label){
   const finishSwipe=()=>{if(!dragging)return;dragging=false;card.classList.remove('swiping');if(Math.abs(deltaX)>65){card.classList.add('dismissed');card.style.transform=`translateX(${deltaX<0?-110:110}%)`;setTimeout(()=>card.remove(),180)}else{card.style.transform='';card.style.opacity=''}};
   card.addEventListener('pointerup',finishSwipe);card.addEventListener('pointercancel',finishSwipe);
   setTimeout(()=>{if(!card.isConnected)return;card.classList.add('dismissed');card.style.transform='translateY(-5px)';setTimeout(()=>card.remove(),180)},4800);
+}
+if(localStorage.getItem('cj-achievement-where-pending-notification')==='yes'){
+  setTimeout(()=>{
+    try{
+      if(!achievementNotifications.includes('where'))achievementNotifications.push('where');
+      localStorage.setItem('cj-achievement-notifications',JSON.stringify(achievementNotifications));
+      localStorage.removeItem('cj-achievement-where-pending-notification');
+    }catch{}
+    showToast('Получено достижение: «Где он?»','Достижение получено');
+  },700);
 }
 const toastObserver=new MutationObserver(records=>{
   const changedLast=records.some(r=>r.target===$('last')||$('last').contains(r.target));
