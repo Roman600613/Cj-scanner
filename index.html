@@ -77,6 +77,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offs
 @keyframes modal-fade{from{opacity:0}to{opacity:1}}
 @keyframes modal-pop{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.secret-modal.open,.secret-dialog{animation:none}}
+.gift-modal{position:fixed;z-index:1300;inset:0;display:none;place-items:center;padding:20px;background:#000b;backdrop-filter:blur(3px)}.gift-modal.open{display:grid}.gift-dialog{width:min(100%,390px);max-height:calc(100dvh - 40px);overflow:auto;padding:20px 18px 17px;border:2px solid var(--gold);border-left:5px solid var(--gold);border-radius:5px;background:linear-gradient(145deg,#302c1c,#171710);box-shadow:0 12px 42px #000d;text-align:center;animation:modal-pop .22s ease-out}.gift-dialog h2{margin:0 0 8px;color:var(--gold);font-size:clamp(21px,5vw,26px);line-height:1.2;text-transform:uppercase;text-shadow:2px 2px #000}.gift-dialog p{margin:0 0 14px;color:#eee4c6;font:14px/1.5 system-ui,sans-serif}.gift-image{display:block;width:100%;max-height:42vh;object-fit:contain;margin:0 auto 16px;border:1px solid #766334;border-radius:3px;background:#111}.gift-dialog button{width:100%;background:var(--gold);border-color:#ffe27a;color:#171710}.gift-modal.open .gift-dialog{animation:modal-pop .22s ease-out}
 
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 @media(max-width:380px){body{padding:18px 12px 30px}.panel{padding:13px}.actions{gap:7px}button{font-size:13px;padding:10px 8px}}
@@ -145,6 +146,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offs
   </div>
 </section>
 <div class="app-crash" id="app-crash" role="alertdialog" aria-modal="true" aria-labelledby="app-crash-title"><div class="app-crash-panel"><div class="app-crash-mark">!</div><h2 id="app-crash-title">КРИТИЧЕСКАЯ ОШИБКА</h2><p id="app-crash-message">Приложение столкнулось с неизвестной ошибкой…</p></div></div>
+<div class="gift-modal" id="gift-modal" aria-hidden="true"><section class="gift-dialog" role="dialog" aria-modal="true" aria-labelledby="gift-modal-title" aria-describedby="gift-modal-description"><h2 id="gift-modal-title">Твой подарок!</h2><p id="gift-modal-description">Поздравляем с новой находкой!</p><img class="gift-image" id="gift-modal-image" alt="Подарок за найденные картинки"><button type="button" id="gift-modal-close">Забрать подарок</button></section></div>
 <div class="secret-modal" id="secret-modal" aria-hidden="true">
   <section class="secret-dialog" role="dialog" aria-modal="false" aria-labelledby="secret-modal-title" aria-describedby="secret-modal-description">
     <h2 id="secret-modal-title">Поздравляем!</h2>
@@ -200,6 +202,12 @@ let achievementClickBaselines={};try{achievementClickBaselines=JSON.parse(localS
 let masterCheatsActivated=localStorage.getItem('cj-master-cheats-activated')==='yes';
 let secretUnlocked=localStorage.getItem(secretKey)==='yes';
 try{for(const n of JSON.parse(localStorage.getItem(key)||'[]'))if(names.includes(n))found.add(n)}catch{}
+const giftRewards=[{count:5,id:'1',image:'Подарок 1.png',title:'Первый подарок!',message:'Ты нашёл 5 картинок! Забирай свой первый подарок.'},{count:10,id:'2',image:'Подарок 2.png',title:'Второй подарок!',message:'Уже 10 находок! Вот и второй подарок — поздравляем!'}];
+let giftQueue=[],activeGift=null;
+function syncGiftRewards(){for(const gift of giftRewards){let claimed=false;try{claimed=localStorage.getItem('cj-gift-'+gift.id+'-claimed')==='yes'}catch{}if(found.size>=gift.count&&!claimed&&!giftQueue.some(item=>item.id===gift.id)&&activeGift?.id!==gift.id)giftQueue.push(gift)}showNextGift()}
+function showNextGift(){if(activeGift||!giftQueue.length)return;activeGift=giftQueue.shift();$('gift-modal-title').textContent=activeGift.title;$('gift-modal-description').textContent=activeGift.message;$('gift-modal-image').src='./'+encodeURIComponent(activeGift.image);$('gift-modal-image').alt=activeGift.title;$('gift-modal').classList.add('open');$('gift-modal').setAttribute('aria-hidden','false');$('gift-modal-close').focus()}
+function closeGiftModal(){if(!activeGift)return;try{localStorage.setItem('cj-gift-'+activeGift.id+'-claimed','yes')}catch{};activeGift=null;$('gift-modal').classList.remove('open');$('gift-modal').setAttribute('aria-hidden','true');setTimeout(showNextGift,180)}
+$('gift-modal-close').addEventListener('click',closeGiftModal);
 function render(){$('master-cheats-link').hidden=!masterCheatsActivated;const pct=Math.round(100*found.size/names.length);$('count').textContent=`Найдено: ${found.size} из ${names.length}`;$('goal').textContent=found.size>=10?'★ ОСНОВНОЙ КВЕСТ ПРОЙДЕН! Дополнительные задания продолжаются до 35.':'Контрольная точка: 10 находок — основной квест.';$('progress-fill').style.width=pct+'%';$('progress-label').textContent=pct+'%';$('progress-track').setAttribute('aria-valuenow',found.size);$('milestone').classList.toggle('milestone-reached',found.size>=10);document.querySelector('.progress-marker-20').classList.toggle('milestone-reached',found.size>=20);const card=$('time-trial-card');card.classList.toggle('quest-card-unlocked',secretUnlocked);card.classList.toggle('quest-card-locked',!secretUnlocked);card.setAttribute('aria-disabled',String(!secretUnlocked));card.setAttribute('aria-label',secretUnlocked?'Испытание на время: 20 находок — разблокировано':'Испытание на время: 20 находок — заблокировано');$('time-trial-description').textContent=secretUnlocked?'Режим открыт! Перейди к испытанию и приготовься найти двадцать картинок.':'Найди особенную картинку, чтобы открыть испытание.'}
 function buttons(){$('start').disabled=busy||!!stream||refs.length!==names.length;$('stop').disabled=busy||!stream}
 let voiceOn=localStorage.getItem('cj-voice')!=='off';
@@ -214,7 +222,7 @@ $('voice').onclick=()=>{voiceOn=!voiceOn;try{localStorage.setItem('cj-voice',voi
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.id==='brand-secret-button')return;const kind={start:'startButton',stop:'stopButton',voice:'voiceButton',reset:'resetButton',sfx:'toggleButton'}[b.id]||'toggleButton';if(b.id==='sfx'&&!soundsOn)return;sfx(kind)});
 document.addEventListener('click',e=>{const a=e.target.closest('a.action-link');if(!a||!soundsOn)return;e.preventDefault();sfx('toggleButton');setTimeout(()=>{location.href=a.href},150)});
 document.addEventListener('click',e=>{const a=e.target.closest('a.help-link');if(!a)return;if(!soundsOn)return;e.preventDefault();sfx('toggleButton');setTimeout(()=>{location.href=a.href},150)});
-updateSoundButton();updateVoiceButton();render();
+updateSoundButton();updateVoiceButton();render();syncGiftRewards();
 
 function notifyAchievement(id,title){if(achievementNotifications.includes(id))return;achievementNotifications.push(id);try{localStorage.setItem('cj-achievement-notifications',JSON.stringify(achievementNotifications))}catch{};showToast(`Получено достижение: «${title}»`,'Достижение получено');}
 function checkFindAchievementNotifications(){if(found.size===1&&!firstFindNotified){firstFindNotified=true;try{localStorage.setItem('cj-first-find-notified','yes')}catch{};notifyAchievement('first-find','Первая находка')}if(found.size>=10)notifyAchievement('find-10','Это только начало');if(found.size>=20)notifyAchievement('find-20','Продолжение пути');if(found.size>=35)notifyAchievement('find-35','Конец?');}
@@ -457,7 +465,7 @@ function scan(){
  streak=prev===a.i?streak+1:1;prev=a.i;if(streak!==2)return;
  const n=names[a.i];if(found.has(n)){msg.textContent='Уже засчитана.';if(repeatedAnnounced!==a.i){sfx('repeat');say('Уже засчитана.');repeatedAnnounced=a.i}return}
  if(found.size>=20)return;
- found.add(n);try{localStorage.setItem(key,JSON.stringify([...found]))}catch{}
+ found.add(n);try{localStorage.setItem(key,JSON.stringify([...found]))}catch{};syncGiftRewards()
  const isFirstDiscovery=found.size===1&&!firstFindNotified;
  checkFindAchievementNotifications();
  render();const line='Найдена картинка: '+n;$('last').textContent=line;if(isFirstDiscovery)msg.textContent='Новая находка!';sfx('found');say('Засчитано! '+n);
@@ -477,6 +485,7 @@ $('reset').onclick = () => {
   }
 
   found.clear();
+  giftQueue=[];if(activeGift){activeGift=null;$('gift-modal').classList.remove('open');$('gift-modal').setAttribute('aria-hidden','true')}try{localStorage.removeItem('cj-gift-1-claimed');localStorage.removeItem('cj-gift-2-claimed')}catch{}
   stop();
   render();
   $('last').textContent = '';
